@@ -20,6 +20,39 @@ import Bokeh from "./components/Bokeh";
 // Add any themes to this list.
 const themes: Theme[] = [
   {
+    name: "BlippenWrapped",
+    shouldApplyToday: generateDate("2026-12-01", "2026-12-03"),
+    mainScreen: makeMainScreen({
+      backgroundColor: "#e00000",
+      backgroundImage: "linear-gradient(180deg, #2f308c 0%, #e6008b 100%)",
+      titleFontColor: "#29f5dd",
+      infoFontColor: "#000000",
+      footerFontColor: "#000000",
+      title: "Julen är räddad, Blippen Wrapped is back!",
+      infoText:
+        "Logga in på baljan.org för att se er kaffekonsumption under året!",
+    }),
+    successScreen: makeSuccessScreen({
+      backgroundColor: "#302f8c",
+      backgroundImage: "linear-gradient(90deg, #e6008b 0%, #2f308c 100%)",
+      fontColor: "#28f5dc",
+      sound: new BlippAudio("/sounds/blippenwrapped/MerryWrappedmas.m4a"),
+    }),
+    errorScreen: makeErrorScreen(),
+    snowfall: makeSnowfall({
+      content: [
+        new BlippImage("/images/blippenwrapped/snow.PNG", 0.5),
+        new BlippImage("/images/blippenwrapped/snow.PNG", 1),
+        new BlippImage("/images/blippenwrapped/snow.PNG", 1.5),
+        new BlippImage("/images/blippenwrapped/snow.PNG", 2),
+      ],
+      size: 2,
+      randomRotation: true,
+      count: 110,
+    }),
+  },
+
+  {
     name: "styret-vt27",
     shouldApplyToday: generateDate("2026-10-26", "2026-11-06"),
     mainScreen: makeMainScreen({

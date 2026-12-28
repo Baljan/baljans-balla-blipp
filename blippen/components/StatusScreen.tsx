@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import BlippImage from "../utils/blippImage";
 import { BlippStatus } from "../utils/types";
+import RankPanel from "./RankPanel";
 import styles from "./StatusScreen.module.css";
 
 type Props = {
@@ -72,6 +73,7 @@ export default function StatusScreen({
             exit={{ scale: 0, opacity: 0 }}
             transition={{ delay: 0.2 }}
             className={styles.icon}
+            data-ranked={!!blippStatus.rank}
           >
             {blippStatus.theme.image instanceof BlippImage
               ? blippStatus.theme.image.getReactNode()
@@ -87,6 +89,7 @@ export default function StatusScreen({
           >
             {blippStatus.message}
           </motion.div>
+          {blippStatus.rank && <RankPanel rank={blippStatus.rank} />}
           {blippStatus.help_text && (
             <motion.div
               key="help_text"

@@ -171,9 +171,88 @@ const toNumber = (value: unknown, fallback: number): number => {
   return typeof n === "number" && Number.isFinite(n) ? n : fallback;
 };
 
+// Limits that keep a theme from hanging the blipp. Cafesys refuses anything
+// outside them, see blipp_draft.py there.
+const MAX_SNOW = 300;
+const MAX_ITEMS = 100;
+
+const clamp = (n: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, n));
+
+const snowLimits = <T extends { count: number; size: number; speed: number }>(
+  snowfall: T
+): T => ({
+  ...snowfall,
+  count: Math.round(clamp(snowfall.count, 0, MAX_SNOW)),
+  size: clamp(snowfall.size, 0.1, 50),
+  speed: clamp(snowfall.speed, 0.05, 20),
+});
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+// The known fields of `raw`, each of them only if it has the right type.
+const pick = <T extends object>(raw: unknown, def: T): T => {
+  const picked = { ...def };
+  if (isObject(raw))
+    for (const key of Object.keys(def) as (keyof T & string)[])
+      if (typeof raw[key] === typeof def[key]) picked[key] = raw[key] as never;
+  return picked;
+};
+
+// ---
+// A theme may only show files that come with it. Something fetched from another
+// site could be changed after somebody here has looked at the theme.
+// ---
+
+const isLocalPath = (path: string): boolean =>
+  /^\/(?![/\\])[^\\\x00-\x1f]*$/.test(path);
+
+const LOCAL_URLS = /url\(\s*(["']?)(\/(?![/\\])[^"'()\\\x00-\x1f]*)\1\s*\)/gi;
+const CSS_FUNCTIONS =
+  /^((repeating-)?(linear|radial|conic)-gradient|rgba?|hsla?)$/i;
+
+// What is left without the local files has to be colors and gradients.
+const isLocalCss = (css: string): boolean => {
+  const rest = css.replace(LOCAL_URLS, "");
+  return (
+    /^[\w\s#%.,()+*/-]*$/.test(rest) &&
+    Array.from(rest.matchAll(/([\w-]*)\s*\(/g)).every(([, name]) =>
+      CSS_FUNCTIONS.test(name)
+    )
+  );
+};
+
+// Whether a draft, not normalized yet, wants something from another site.
+export const usesOtherSites = (raw: unknown): boolean => {
+  if (!isObject(raw)) return false;
+  const badCss = (screen: unknown) =>
+    isObject(screen) &&
+    typeof screen.backgroundImage === "string" &&
+    !isLocalCss(screen.backgroundImage);
+  const badItem = (item: unknown) =>
+    isObject(item) &&
+    item.kind === "asset" &&
+    typeof item.path === "string" &&
+    !isLocalPath(item.path);
+  const list = (value: unknown) => (Array.isArray(value) ? value : []);
+  return (
+    [raw.main, raw.success, raw.error].some(badCss) ||
+    [raw.success, raw.error].some(
+      (screen) =>
+        isObject(screen) &&
+        (list(screen.images).some(badItem) ||
+          list(screen.sounds).some(
+            (path) => typeof path === "string" && !isLocalPath(path)
+          ))
+    ) ||
+    (isObject(raw.snowfall) && list(raw.snowfall.content).some(badItem))
+  );
+};
+
 // Only the two item shapes we know; drops anything else and coerces size.
 const toItem = (value: unknown): ContentItem | null => {
-  if (typeof value === "string") return toContentItem(value);
+  if (typeof value === "string") return toItem(toContentItem(value));
   if (!value || typeof value !== "object") return null;
   const v = value as {
     kind?: unknown;
@@ -182,8 +261,9 @@ const toItem = (value: unknown): ContentItem | null => {
     size?: unknown;
   };
   if (v.kind === "asset" && typeof v.path === "string") {
+    if (!isLocalPath(v.path)) return null;
     const item: ContentItem = { kind: "asset", path: v.path };
-    if (v.size !== undefined) item.size = toNumber(v.size, 1);
+    if (v.size !== undefined) item.size = clamp(toNumber(v.size, 1), 0.1, 20);
     return item;
   }
   if (v.kind === "text" && typeof v.value === "string")
@@ -191,29 +271,34 @@ const toItem = (value: unknown): ContentItem | null => {
   return null;
 };
 
-const toItems = (value: unknown): ContentItem[] => {
-  if (Array.isArray(value))
-    return value.map(toItem).filter((i): i is ContentItem => i !== null);
-  if (typeof value === "string") return parseLines(value).map(toContentItem);
-  return [];
-};
+const toList = (value: unknown): unknown[] =>
+  (Array.isArray(value)
+    ? value
+    : typeof value === "string"
+    ? parseLines(value)
+    : []
+  ).slice(0, MAX_ITEMS);
 
-const toPaths = (value: unknown): string[] => {
-  if (Array.isArray(value))
-    return value.filter((p): p is string => typeof p === "string");
-  if (typeof value === "string") return parseLines(value);
-  return [];
-};
+const toItems = (value: unknown): ContentItem[] =>
+  toList(value)
+    .map(toItem)
+    .filter((i): i is ContentItem => i !== null);
 
-const normalizeStatus = (
-  raw: Partial<StatusDraft>,
-  def: StatusDraft
-): StatusDraft => ({
-  ...def,
-  ...raw,
-  images: toItems((raw as { images?: unknown }).images),
-  sounds: toPaths((raw as { sounds?: unknown }).sounds),
-});
+const toPaths = (value: unknown): string[] =>
+  toList(value).filter(
+    (p): p is string => typeof p === "string" && isLocalPath(p)
+  );
+
+const normalizeStatus = (raw: unknown, def: StatusDraft): StatusDraft => {
+  const { images, sounds } = isObject(raw) ? raw : ({} as never);
+  const status = pick(raw, def);
+  return {
+    ...status,
+    images: toItems(images),
+    sounds: toPaths(sounds),
+    strategy: status.strategy === "alternating" ? "alternating" : "random",
+  };
+};
 
 // background-size only makes sense for an uploaded image. A gradient (or
 // "none") must always fill the screen, so any percentage left over from a
@@ -227,36 +312,42 @@ export const effectiveBackgroundSize = (
   backgroundSize: string
 ): string => (isImageBackground(backgroundImage) ? backgroundSize : "cover");
 
-const withSaneSize = <
+const withSaneBackground = <
   T extends { backgroundImage: string; backgroundSize: string }
 >(
   screen: T
-): T => ({
-  ...screen,
-  backgroundSize: effectiveBackgroundSize(
-    screen.backgroundImage,
-    screen.backgroundSize
-  ),
-});
-
-export const normalizeDraft = (raw: Partial<DraftTheme>): DraftTheme => {
-  const base = emptyDraft();
+): T => {
+  const backgroundImage = isLocalCss(screen.backgroundImage)
+    ? screen.backgroundImage
+    : "none";
   return {
-    ...base,
-    ...raw,
-    main: withSaneSize({ ...base.main, ...raw.main }),
-    success: withSaneSize(normalizeStatus(raw.success ?? {}, SUCCESS_DEFAULTS)),
-    error: withSaneSize(normalizeStatus(raw.error ?? {}, ERROR_DEFAULTS)),
-    snowfall: {
-      ...base.snowfall,
-      ...raw.snowfall,
-      content: toItems(
-        (raw.snowfall as { content?: unknown } | undefined)?.content
-      ),
-      size: toNumber(raw.snowfall?.size, base.snowfall.size),
-      count: toNumber(raw.snowfall?.count, base.snowfall.count),
-      speed: toNumber(raw.snowfall?.speed, base.snowfall.speed),
-    },
+    ...screen,
+    backgroundImage,
+    backgroundSize: effectiveBackgroundSize(
+      backgroundImage,
+      screen.backgroundSize
+    ),
+  };
+};
+
+// Always gives a theme that can be shown, whatever the fields contain. Throws
+// if it is not a draft at all.
+export const normalizeDraft = (raw: unknown): DraftTheme => {
+  if (!isObject(raw)) throw new Error("Not a theme draft");
+  const base = emptyDraft();
+  const snowfall = isObject(raw.snowfall) ? raw.snowfall : {};
+  return {
+    ...pick(raw, { name: "", dateStart: "", dateEnd: "" }),
+    main: withSaneBackground(pick(raw.main, base.main)),
+    success: withSaneBackground(normalizeStatus(raw.success, SUCCESS_DEFAULTS)),
+    error: withSaneBackground(normalizeStatus(raw.error, ERROR_DEFAULTS)),
+    snowfall: snowLimits({
+      ...pick(snowfall, base.snowfall),
+      content: toItems(snowfall.content),
+      size: toNumber(snowfall.size, base.snowfall.size),
+      count: toNumber(snowfall.count, base.snowfall.count),
+      speed: toNumber(snowfall.speed, base.snowfall.speed),
+    }),
   };
 };
 
@@ -302,7 +393,7 @@ const toImageNode = (
 
 // ---
 // Build a live Theme object from the draft using the real helpers.
-// shouldApplyToday is irrelevant for the preview (we force-render), so
+// shouldApplyOn is irrelevant for the preview (we force-render), so
 // it just returns false here.
 // ---
 
@@ -343,7 +434,7 @@ const buildStatusOverrides = (
 export const buildTheme = (draft: DraftTheme, assets: AssetMap = {}): Theme => {
   const theme: Theme = {
     name: draft.name || "preview",
-    shouldApplyToday: () => false,
+    shouldApplyOn: () => false,
     mainScreen: makeMainScreen({
       backgroundColor: draft.main.backgroundColor,
       backgroundImage: resolveCss(draft.main.backgroundImage, assets),
@@ -370,6 +461,7 @@ export const buildTheme = (draft: DraftTheme, assets: AssetMap = {}): Theme => {
   };
 
   if (draft.snowfall.enabled) {
+    const { size, count, speed } = snowLimits(draft.snowfall);
     const content = draft.snowfall.content.map((item) =>
       item.kind === "asset"
         ? new BlippImage(resolvePath(item.path, assets), item.size)
@@ -377,9 +469,9 @@ export const buildTheme = (draft: DraftTheme, assets: AssetMap = {}): Theme => {
     );
     theme.snowfall = makeSnowfall({
       content: content.length ? content : ["❆"],
-      size: draft.snowfall.size,
-      count: draft.snowfall.count || undefined,
-      speed: draft.snowfall.speed,
+      size,
+      count: count || undefined,
+      speed,
       reverse: draft.snowfall.reverse,
       randomHue: draft.snowfall.randomHue,
       randomRotation: draft.snowfall.randomRotation,
@@ -485,7 +577,7 @@ const snowfallCode = (draft: SnowfallDraft): string | null => {
   return `makeSnowfall({\n${lines.join("\n")}\n    })`;
 };
 
-const shouldApplyTodayCode = (draft: DraftTheme): string => {
+const shouldApplyOnCode = (draft: DraftTheme): string => {
   if (draft.dateStart && draft.dateEnd)
     return `generateDate(${q(draft.dateStart)}, ${q(draft.dateEnd)})`;
   if (draft.dateStart) return `generateDate(${q(draft.dateStart)})`;
@@ -496,7 +588,7 @@ export const generateCode = (draft: DraftTheme): string => {
   const parts: string[] = [];
   parts.push(`  {`);
   parts.push(`    name: ${q(draft.name || "unnamed")},`);
-  parts.push(`    shouldApplyToday: ${shouldApplyTodayCode(draft)},`);
+  parts.push(`    shouldApplyOn: ${shouldApplyOnCode(draft)},`);
   parts.push(`    mainScreen: ${mainCode(draft)},`);
   parts.push(
     `    successScreen: ${statusCode(
@@ -523,11 +615,9 @@ export const generateCode = (draft: DraftTheme): string => {
 // files go into the export zip and to show the "what's missing" list.
 // ---
 
-// Pull the path out of a CSS background value like url(/images/x/bg.png).
-const cssUrlPath = (css: string): string | null => {
-  const m = css.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/);
-  return m && m[1].startsWith("/") ? m[1] : null;
-};
+// The paths in a CSS background value like url(/images/x/bg.png).
+const cssUrlPaths = (css: string): string[] =>
+  Array.from(css.matchAll(LOCAL_URLS), ([, , path]) => path);
 
 // Theme name -> URL/dir-safe slug. Uploaded assets live under this slug, so
 // renaming the theme must move them with it (see reslugDraft).
@@ -576,12 +666,25 @@ export const reslugDraft = (
   };
 };
 
+export const soundPaths = (draft: DraftTheme): string[] =>
+  Array.from(new Set([...draft.success.sounds, ...draft.error.sounds]));
+
+// Every text the theme can show
+export const shownTexts = (draft: DraftTheme): string[] => {
+  const items = [
+    ...draft.success.images,
+    ...draft.error.images,
+    ...(draft.snowfall.enabled ? draft.snowfall.content : []),
+  ];
+  const texts = items.map((i) => (i.kind === "text" ? i.value : ""));
+  const all = [draft.main.title, draft.main.infoText, ...texts];
+  return Array.from(new Set(all.filter((text) => text.trim())));
+};
+
 export const referencedAssetPaths = (draft: DraftTheme): string[] => {
   const paths = new Set<string>();
-  const addCss = (css: string) => {
-    const p = cssUrlPath(css);
-    if (p) paths.add(p);
-  };
+  const addCss = (css: string) =>
+    cssUrlPaths(css).forEach((path) => paths.add(path));
   addCss(draft.main.backgroundImage);
   for (const status of [draft.success, draft.error]) {
     addCss(status.backgroundImage);

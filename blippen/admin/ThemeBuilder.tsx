@@ -24,7 +24,9 @@ import {
   slugify,
   summarizeDraft,
 } from "./draft";
-import { ZipEntry, createZip, readZip } from "./zip";
+import { draftEntry, readThemeZip, saveZip, ThemeFiles } from "./themeZip";
+import { ZipEntry } from "./zip";
+import { preparePicked } from "./mediaFile";
 import styles from "./ThemeBuilder.module.css";
 
 const LS_KEY = "theme-builder-draft";
@@ -190,32 +192,73 @@ function NumberField({
   );
 }
 
+const ACCEPTED = {
+  image: "image/*",
+  sound: "audio/*",
+  zip: ".zip,application/zip",
+};
+
+// Images become WebP on the way in, which is smaller and works everywhere.
 function UploadButton({
   label,
-  accept,
+  kind,
   multiple = true,
   className,
   onFiles,
 }: {
   label: string;
-  accept: string;
+  kind: keyof typeof ACCEPTED;
   multiple?: boolean;
   className?: string;
   onFiles: (files: File[]) => void;
 }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  // Something else may be changed in the theme before the files are ready.
+  const latestOnFiles = useRef(onFiles);
+  useEffect(() => {
+    latestOnFiles.current = onFiles;
+  });
+
+  const onPicked = async (picked: File[]) => {
+    setBusy(true);
+    setError("");
+    const ready: File[] = [];
+    const problems: string[] = [];
+    for (const file of picked) {
+      try {
+        ready.push(kind === "zip" ? file : await preparePicked(file, kind));
+      } catch (e) {
+        const reason = e instanceof Error ? e.message : "Gick inte att läsa.";
+        problems.push(`${file.name}: ${reason}`);
+      }
+    }
+    if (ready.length) latestOnFiles.current(ready);
+    setError(problems.join(" "));
+    setBusy(false);
+  };
+
   return (
-    <label className={className ?? styles.upload}>
-      <input
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        onChange={(e) => {
-          onFiles(Array.from(e.target.files ?? []));
-          e.target.value = "";
-        }}
-      />
-      <span>{label}</span>
-    </label>
+    <>
+      <label className={className ?? styles.upload}>
+        <input
+          type="file"
+          accept={ACCEPTED[kind]}
+          multiple={multiple}
+          disabled={busy}
+          onChange={(e) => {
+            void onPicked(Array.from(e.target.files ?? []));
+            e.target.value = "";
+          }}
+        />
+        <span>{busy ? "Gör i ordning…" : label}</span>
+      </label>
+      {error ? (
+        <p className={styles.uploadError} role="alert">
+          {error}
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -321,7 +364,7 @@ function ItemList({
       <div className={styles.itemActions}>
         <UploadButton
           label="Ladda upp bild(er)"
-          accept="image/*"
+          kind="image"
           onFiles={addAssets}
         />
         <button type="button" className={styles.addTextBtn} onClick={addText}>
@@ -366,7 +409,7 @@ function SoundList({
       )}
       <UploadButton
         label="Ladda upp ljud"
-        accept="audio/*"
+        kind="sound"
         onFiles={(files) =>
           onChange([...paths, ...files.map((f) => registerAsset(f, "sound"))])
         }
@@ -655,7 +698,7 @@ function BackgroundField({
         )}
         <UploadButton
           label="Ladda upp bakgrundsbild"
-          accept="image/*"
+          kind="image"
           onFiles={(files) =>
             files[0] && onChange(`url(${registerAsset(files[0], "image")})`)
           }
@@ -828,27 +871,6 @@ const buildReadme = (
   return lines.join("\n");
 };
 
-// Machine-readable copy of the draft shipped inside the zip so a downloaded
-// theme can be opened again in the builder later ("Öppna tema").
-const DRAFT_FILE = "tema.json";
-const DRAFT_FILE_VERSION = 1;
-
-const MIME_BY_EXT: Record<string, string> = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  gif: "image/gif",
-  webp: "image/webp",
-  svg: "image/svg+xml",
-  mp3: "audio/mpeg",
-  wav: "audio/wav",
-  ogg: "audio/ogg",
-  m4a: "audio/mp4",
-};
-
-const mimeFromPath = (path: string): string =>
-  MIME_BY_EXT[path.split(".").pop()?.toLowerCase() ?? ""] ?? "";
-
 const assetFromBlob = (blob: Blob): Asset => ({
   url: URL.createObjectURL(blob),
   file: blob,
@@ -964,7 +986,20 @@ export default function ThemeBuilder() {
 
   const registerAsset: RegisterAsset = (file, kind) => {
     const dir = kind === "image" ? `/images/${slug}/` : `/sounds/${slug}/`;
-    const path = dir + file.name;
+    // These would end the path too early inside a CSS url().
+    const name = file.name.replace(/[()'"\\]/g, "-");
+    // Another file may have the same name, on another screen for example.
+    const isTaken = (path: string) => {
+      const other = assets[path]?.file;
+      const isSame =
+        other instanceof File &&
+        other.size === file.size &&
+        other.lastModified === file.lastModified;
+      return !!other && !isSame;
+    };
+    let path = dir + name;
+    for (let i = 2; isTaken(path); i++)
+      path = dir + name.replace(/(\.[^.]*)?$/, `-${i}$1`);
     const url = URL.createObjectURL(file);
     setAssets((a) => ({ ...a, [path]: { url, file } }));
     void idbPutAsset(path, file);
@@ -990,20 +1025,8 @@ export default function ThemeBuilder() {
       path: `KLISTRA-IN-${slug}.txt`,
       data: new TextEncoder().encode(readme),
     });
-    entries.push({
-      path: DRAFT_FILE,
-      data: new TextEncoder().encode(
-        JSON.stringify({ version: DRAFT_FILE_VERSION, draft }, null, 2)
-      ),
-    });
-
-    const blob = createZip(entries);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${slug}-theme.zip`;
-    a.click();
-    URL.revokeObjectURL(url);
+    entries.push(draftEntry(draft));
+    saveZip(entries, slug);
   };
 
   // Open a previously downloaded zip and continue editing it. Everything
@@ -1012,35 +1035,14 @@ export default function ThemeBuilder() {
   // sent anywhere.
   const importZip = async (file: File) => {
     setImportError(null);
-    let entries: ZipEntry[];
+    let imported: DraftTheme;
+    let files: ThemeFiles;
     try {
-      entries = await readZip(await file.arrayBuffer());
+      ({ draft: imported, files } = await readThemeZip(file));
     } catch (err) {
       setImportError(
         err instanceof Error ? err.message : "Kunde inte läsa zip-filen."
       );
-      return;
-    }
-
-    // Allow a folder prefix in case the zip was unpacked and re-zipped.
-    const draftEntry = entries.find(
-      (e) => e.path === DRAFT_FILE || e.path.endsWith(`/${DRAFT_FILE}`)
-    );
-    if (!draftEntry) {
-      setImportError(
-        `Den här zip-filen innehåller ingen ${DRAFT_FILE} — den är troligen ` +
-          "skapad med en äldre version av Temabyggaren och går inte att öppna."
-      );
-      return;
-    }
-    const prefix = draftEntry.path.slice(0, -DRAFT_FILE.length);
-
-    let imported: DraftTheme;
-    try {
-      const parsed = JSON.parse(new TextDecoder().decode(draftEntry.data));
-      imported = normalizeDraft(parsed?.draft ?? parsed);
-    } catch {
-      setImportError(`${DRAFT_FILE} i zip-filen gick inte att tolka.`);
       return;
     }
 
@@ -1053,10 +1055,7 @@ export default function ThemeBuilder() {
 
     // …in with the bundled files, keyed by their public path.
     const next: AssetStore = {};
-    for (const entry of entries) {
-      if (!entry.path.startsWith(`${prefix}public/`)) continue;
-      const path = entry.path.slice(prefix.length + "public".length);
-      const blob = new Blob([entry.data], { type: mimeFromPath(path) });
+    for (const [path, blob] of Object.entries(files)) {
       next[path] = assetFromBlob(blob);
       void idbPutAsset(path, blob);
     }
@@ -1121,7 +1120,9 @@ export default function ThemeBuilder() {
           inget laddas upp någonstans. När du är nöjd: klicka{" "}
           <strong>Ladda ner tema (.zip)</strong> och skicka filen till Baljan.
           Vill du fortsätta senare på en annan dator kan du öppna samma zip-fil
-          igen med <strong>Öppna tema (.zip)</strong>.
+          igen med <strong>Öppna tema (.zip)</strong>. Bilder du lägger till
+          görs om till WebP, så att de laddar snabbt. Rörliga bilder behålls som
+          de är.
         </p>
 
         <fieldset className={styles.section}>
@@ -1357,7 +1358,7 @@ export default function ThemeBuilder() {
           </p>
           <UploadButton
             label="Öppna tema (.zip)"
-            accept=".zip,application/zip"
+            kind="zip"
             multiple={false}
             className={styles.openBtn}
             onFiles={(files) => files[0] && void importZip(files[0])}

@@ -1,14 +1,15 @@
-import { ReactNode } from "react";
 import { FaCheck, FaTimes } from "react-icons/fa";
 import BlippAudio from "./blippAudio";
+import BlippImage, { preloadImage } from "./blippImage";
 import { BaljanColors, OtherColors } from "../constants";
 import {
   MainScreenSelector,
   MainScreenTheme,
   StatusScreenSelector,
   StatusScreenTheme,
+  ThemeImage,
 } from "./types";
-import { getRandomElement } from "./utils";
+import { getRandomElement, toDayString } from "./utils";
 
 // ---
 // Types
@@ -108,8 +109,35 @@ const makeStatusScreen = (defaults: StatusScreenTheme) => {
       return defaults[key];
     };
 
+    // Every value the screen may end up with for a property
+    const getAll = <K extends keyof StatusScreenTheme>(
+      key: K
+    ): StatusScreenTheme[K][] => {
+      const override = overrides[key] as
+        | StatusScreenTheme[K]
+        | StatusScreenTheme[K][]
+        | undefined;
+      if (override instanceof Array && override.length) return override;
+      if (!(override instanceof Array) && override !== undefined)
+        return [override];
+      return [defaults[key]];
+    };
+
+    const preload = () => {
+      getAll("sound").forEach((sound) => sound?.preload());
+      getAll("image").forEach((image) => {
+        if (image instanceof BlippImage) image.preload();
+      });
+      getAll("backgroundImage").forEach((background) => {
+        for (const [, , url] of Array.from(
+          background.matchAll(/url\((["']?)(.*?)\1\)/g)
+        ))
+          preloadImage(url);
+      });
+    };
+
     // Return a function which should be called each time a status screen should be shown
-    return () => {
+    const select = (): StatusScreenTheme => {
       blippCounter++;
       return {
         backgroundBlendMode: getOne("backgroundBlendMode"),
@@ -121,6 +149,7 @@ const makeStatusScreen = (defaults: StatusScreenTheme) => {
         sound: getOne("sound"),
       };
     };
+    return Object.assign(select, { preload });
   };
 };
 
@@ -143,7 +172,7 @@ export const makeSnowfall =
   (options: {
     size?: number;
     reverse?: boolean;
-    content: ReactNode[];
+    content: ThemeImage[];
     randomHue?: boolean;
     randomRotation?: boolean;
     count?: number;
@@ -161,14 +190,10 @@ export const makeSnowfall =
     }),
   });
 
-export const generateDate = (start: string, end?: string) => {
-  const currentDate = new Date();
-  const targetStartDate = new Date(start);
-
-  if (end) {
-    const targetEndDate = new Date(end);
-    return () => targetStartDate <= currentDate && currentDate <= targetEndDate;
-  } else {
-    return () => targetStartDate.toDateString() == currentDate.toDateString();
-  }
-};
+// Matches every day from start to end, both included, or just start.
+export const generateDate =
+  (start: string, end: string = start) =>
+  (date: Date) => {
+    const day = toDayString(date);
+    return start <= day && day <= end;
+  };

@@ -6,7 +6,8 @@ import { BlippStatus, Theme } from "./types";
 export function useBlippApi(
   theme: Theme,
   testing: boolean,
-  setThemeOverride: (name: string) => void
+  setThemeOverride: (name: string) => void,
+  showRank: boolean
 ) {
   const [blippStatus, setBlippStatus] = useState<BlippStatus>({
     show: false,
@@ -34,6 +35,8 @@ export function useBlippApi(
               kvar att blippa för
             </span>
           ),
+          help_text: res.challenge || null,
+          rank: testing && !showRank ? undefined : res.rank,
           duration: ANIMATION_DURATION,
         });
         setThemeOverride(res.themeOverride);
@@ -52,7 +55,7 @@ export function useBlippApi(
         });
       }
     },
-    [theme, testing]
+    [theme, testing, setThemeOverride, showRank]
   );
 
   const resetBlippStatus = useCallback(() => {

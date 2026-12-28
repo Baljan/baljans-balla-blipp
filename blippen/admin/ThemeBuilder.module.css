@@ -258,6 +258,12 @@
   cursor: pointer;
 }
 
+.uploadError {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #820c0c;
+}
+
 .upload input[type="file"] {
   display: none;
 }

@@ -8,13 +8,13 @@ const ThemeBuilder = dynamic(() => import("../blippen/admin/ThemeBuilder"), {
   ssr: false,
 });
 
-const Admin: NextPage = () => (
+const Temabyggare: NextPage = () => (
   <>
     <Head>
       <title>Temabyggaren — Baljans Balla Blipp</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       {/* Lobster is one of the display faces in Baljans grafiska profil.
-          Loaded here (not in _document) on purpose: only /admin uses it and
+          Loaded here (not in _document) on purpose: only this page uses it and
           the kiosk should not fetch Google Fonts. */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
@@ -32,4 +32,4 @@ const Admin: NextPage = () => (
   </>
 );
 
-export default Admin;
+export default Temabyggare;

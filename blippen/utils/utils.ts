@@ -1,3 +1,13 @@
+// The local date as YYYY-MM-DD, which sorts and compares as a string.
+export function toDayString(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return [
+    date.getFullYear(),
+    pad(date.getMonth() + 1),
+    pad(date.getDate()),
+  ].join("-");
+}
+
 // Utility function to get easter day
 export function getEaster(year: number) {
   const f = Math.floor,

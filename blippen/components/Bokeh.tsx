@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionStyle } from "framer-motion";
 
 const hexToRgb = (hex: string, a: number) => {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -18,7 +18,7 @@ const BokehCircle = ({
   maxScale,
   duration,
 }: {
-  style: React.CSSProperties;
+  style: MotionStyle;
   initialOpacity: number;
   baseColor: string;
   alpha: number;
@@ -29,7 +29,7 @@ const BokehCircle = ({
 }) => {
   const rgbaColor = hexToRgb(baseColor, alpha);
 
-  const baseStyle: React.CSSProperties = {
+  const baseStyle: MotionStyle = {
     position: "absolute",
     borderRadius: "50%",
     background: rgbaColor,
@@ -88,7 +88,7 @@ const Bokeh = ({
       const initialOpacity = Math.random() * opacityRange + minOpacity;
       const duration = Math.random() * durationRange + minDuration;
 
-      const style: React.CSSProperties = {
+      const style: MotionStyle = {
         width: `${size}px`,
         height: `${size}px`,
         left: `${Math.random() * 120 - 10}%`,

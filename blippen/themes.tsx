@@ -10,18 +10,19 @@ import {
   makeMainScreen,
   generateDate,
 } from "./utils/themeHelpers";
-import { Theme } from "./utils/types";
-import { getSemlaDay, getEaster } from "./utils/utils";
+import { Theme, ThemeSchedule } from "./utils/types";
+import { getSemlaDay, toDayString } from "./utils/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import Bokeh from "./components/Bokeh";
 
-// TODO: improve BlippImage preload to only load selected theme
-
 // Add any themes to this list.
+//
+// shouldApplyOn is the built-in date for the theme. What has been scheduled on
+// /admin goes first, so there is no need to change it here to move a theme.
 const themes: Theme[] = [
   {
     name: "BlippenWrapped",
-    shouldApplyToday: generateDate("2026-12-01", "2026-12-03"),
+    shouldApplyOn: generateDate("2026-12-01", "2026-12-03"),
     mainScreen: makeMainScreen({
       backgroundColor: "#e00000",
       backgroundImage: "linear-gradient(180deg, #2f308c 0%, #e6008b 100%)",
@@ -54,7 +55,7 @@ const themes: Theme[] = [
 
   {
     name: "styret-vt27",
-    shouldApplyToday: generateDate("2026-10-26", "2026-11-06"),
+    shouldApplyOn: generateDate("2026-10-26", "2026-11-06"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/styret-vt27/Blipptema.webp)",
       title: "",
@@ -99,7 +100,7 @@ const themes: Theme[] = [
   },
   {
     name: "kaffekort-på-nätet",
-    shouldApplyToday: generateDate("2026-09-28", "2026-10-02"),
+    shouldApplyOn: generateDate("2026-09-28", "2026-10-02"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/kaffekort-p-n-tet/blipptema.png)",
       title: "",
@@ -121,7 +122,7 @@ const themes: Theme[] = [
   },
   {
     name: "Lemans2026",
-    shouldApplyToday: generateDate("2026-09-23", "2026-09-26"),
+    shouldApplyOn: generateDate("2026-09-23", "2026-09-26"),
     mainScreen: makeMainScreen({
       backgroundColor: "#0f0db5",
       backgroundImage: "url(/images/le-mans-2026/baljan_bakgrund.png)",
@@ -148,7 +149,7 @@ const themes: Theme[] = [
   },
   {
     name: "draget26",
-    shouldApplyToday: generateDate("2026-09-18"),
+    shouldApplyOn: generateDate("2026-09-18"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/draget-blipp/Baljan_blipp_bakgrund.png)",
       title: "",
@@ -176,7 +177,7 @@ const themes: Theme[] = [
   },
   {
     name: "flamman2026",
-    shouldApplyToday: generateDate("2026-04-13", "2026-04-19"),
+    shouldApplyOn: generateDate("2026-04-13", "2026-04-19"),
     mainScreen: makeMainScreen({
       invertGithub: true,
       title: (
@@ -205,7 +206,7 @@ const themes: Theme[] = [
   },
   {
     name: "VSR2026",
-    shouldApplyToday: generateDate("2026-02-02", "2026-02-08"),
+    shouldApplyOn: generateDate("2026-02-02", "2026-02-08"),
     mainScreen: makeMainScreen({
       invertGithub: true,
       title: "",
@@ -227,7 +228,7 @@ const themes: Theme[] = [
   },
   {
     name: "wrapped",
-    shouldApplyToday: generateDate("2025-12-14", "2025-12-19"),
+    shouldApplyOn: generateDate("2025-12-14", "2025-12-19"),
     mainScreen: makeMainScreen({
       backgroundColor: BaljanColors.DarkBlue,
       title: (
@@ -285,7 +286,7 @@ const themes: Theme[] = [
   },
   {
     name: "halloween",
-    shouldApplyToday: generateDate("2025-10-31"),
+    shouldApplyOn: generateDate("2025-10-31"),
     mainScreen: makeMainScreen({
       backgroundColor: "#000",
       title: (show: boolean) => {
@@ -336,7 +337,7 @@ const themes: Theme[] = [
   },
   {
     name: "jeblipp",
-    shouldApplyToday: generateDate("2025-10-22"),
+    shouldApplyOn: generateDate("2025-10-22"),
     mainScreen: makeMainScreen({
       backgroundColor: "#fffbbeff",
       title: (
@@ -431,7 +432,7 @@ const themes: Theme[] = [
   },
   {
     name: "kaffetsdag",
-    shouldApplyToday: generateDate("2025-10-01"),
+    shouldApplyOn: generateDate("2025-10-01"),
     mainScreen: makeMainScreen({
       title: (
         <p>
@@ -519,8 +520,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "ölstopet-2025",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() == 2025 &&
         date.getMonth() == 4 &&
@@ -563,8 +563,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "olstopet26",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() == 2026 &&
         date.getMonth() == 4 &&
@@ -596,8 +595,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "recruiting-ht25",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 2 &&
         date.getDate() >= 17 &&
@@ -676,8 +674,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "dammsug",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2025 &&
         date.getMonth() === 2 &&
@@ -713,8 +710,7 @@ const themes: Theme[] = [
   //==================
   {
     name: "hardlabor",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2025 &&
         date.getMonth() === 9 &&
@@ -753,8 +749,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "donken",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() == 2025 &&
         date.getMonth() == 1 &&
@@ -786,8 +781,7 @@ const themes: Theme[] = [
 
   {
     name: "LeMans2025",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2025 &&
         date.getMonth() === 8 &&
@@ -830,8 +824,7 @@ const themes: Theme[] = [
   /* Deleted sounds, can be found in google drive
   {
     name: "VSR2024",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return  date.getFullYear() == 2024 &&
               date.getMonth() == 2 &&
               date.getDate() == 2;
@@ -893,8 +886,7 @@ const themes: Theme[] = [
 
   {
     name: "VSR2025",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2025 &&
         date.getMonth() === 1 && // February (0-based index, so January = 0, February = 1)
@@ -925,8 +917,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "pi",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return date.getMonth() === 2 && date.getDate() === 14;
     },
 
@@ -972,8 +963,7 @@ const themes: Theme[] = [
   /*
   {
     name: "Skifte2024",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2024 &&
         date.getMonth() === 3 &&
@@ -1014,8 +1004,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "christmas",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return date.getMonth() === 11; // 11 means december (January is 0)
     },
     mainScreen: makeMainScreen({
@@ -1047,9 +1036,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "valentine",
-    shouldApplyToday: () => {
-      const date = new Date();
-
+    shouldApplyOn: (date) => {
       return date.getMonth() === 1 && date.getDate() === 14;
     },
 
@@ -1083,8 +1070,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "semla",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       const semlaDay = getSemlaDay(date.getFullYear());
 
       return (
@@ -1111,8 +1097,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "kanelbulle",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return date.getMonth() === 9 && date.getDate() === 5;
     },
     successScreen: makeSuccessScreen({
@@ -1137,8 +1122,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "chokladboll",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 4 &&
         date.getDate() === 11 &&
@@ -1184,8 +1168,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "recruiting",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2026 &&
         date.getMonth() === 3 &&
@@ -1249,8 +1232,7 @@ const themes: Theme[] = [
   /*
   {
     name: "kaffekrok",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 10 &&
         date.getDate() === 18 &&
@@ -1270,8 +1252,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "easter",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 2 &&
         date.getDate() === 31 &&
@@ -1335,8 +1316,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "turtle",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 1 &&
         date.getDate() === 4 &&
@@ -1357,8 +1337,7 @@ const themes: Theme[] = [
   /* Deleted sounds, can be found in google drive
   {
     name: "VSR2023",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 1 &&
         date.getDate() === 3 &&
@@ -1426,8 +1405,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "UK2026",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() === 2026 &&
         date.getMonth() === 4 &&
@@ -1477,7 +1455,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "lattol",
-    shouldApplyToday: () => false,
+    shouldApplyOn: () => false,
 
     mainScreen: makeMainScreen({
       title: "Blippa Lättöl 1kr!",
@@ -1495,8 +1473,7 @@ const themes: Theme[] = [
 
   {
     name: "kafferepet",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 8 &&
         date.getDate() === 19 &&
@@ -1527,8 +1504,7 @@ const themes: Theme[] = [
   // ---
   {
     name: "coffe",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getMonth() === 8 &&
         date.getDate() === 29 &&
@@ -1557,8 +1533,7 @@ const themes: Theme[] = [
 
   {
     name: "player",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() == 2023 &&
         date.getMonth() === 10 &&
@@ -1578,8 +1553,7 @@ const themes: Theme[] = [
 
   {
     name: "orange",
-    shouldApplyToday: () => {
-      const date = new Date();
+    shouldApplyOn: (date) => {
       return (
         date.getFullYear() == 2025 &&
         date.getMonth() === 10 &&
@@ -1601,22 +1575,49 @@ const themes: Theme[] = [
   // ---
   {
     name: "default",
-    shouldApplyToday: () => true,
+    shouldApplyOn: () => true,
     mainScreen: makeMainScreen(),
     successScreen: makeSuccessScreen(),
     errorScreen: makeErrorScreen(),
   },
 ];
 
-export function selectTheme(override?: string): Theme {
-  if (override) {
-    const theme = themes.find((theme) => override === theme.name);
-    if (theme) {
-      return theme;
-    }
-  }
+export const themeNames = themes.map((theme) => theme.name);
 
+const NOTHING_SCHEDULED: ThemeSchedule = { schedule: [], themes: [] };
+
+const findTheme = (name: string | undefined, uploaded: Theme[]) =>
+  name
+    ? themes.concat(uploaded).find((theme) => theme.name === name)
+    : undefined;
+
+export const defaultTheme = themes[themes.length - 1];
+
+// The theme for a given day: what is scheduled on /admin, then the dates above.
+// The schedule is sorted by the backend, so the first entry that matches wins.
+// Entries for themes this version does not have are skipped.
+export function themeOn(
+  date: Date,
+  { schedule, themes: uploaded } = NOTHING_SCHEDULED
+): { theme: Theme; scheduled: boolean } {
+  const day = toDayString(date);
+  for (const entry of schedule) {
+    const theme = findTheme(entry.theme, uploaded);
+    if (theme && entry.start <= day && day <= entry.end)
+      return { theme, scheduled: true };
+  }
+  return {
+    theme: themes.find((theme) => theme.shouldApplyOn(date)) ?? defaultTheme,
+    scheduled: false,
+  };
+}
+
+export function selectTheme(
+  override?: string,
+  scheduled: ThemeSchedule = NOTHING_SCHEDULED
+): Theme {
   return (
-    themes.find((theme) => theme.shouldApplyToday()) ?? themes[themes.length]
+    findTheme(override, scheduled.themes) ??
+    themeOn(new Date(), scheduled).theme
   );
 }

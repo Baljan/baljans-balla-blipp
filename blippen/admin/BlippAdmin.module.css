@@ -1,0 +1,266 @@
+/* Same colours as Temabyggaren, from Baljans grafiska profil. */
+.page {
+  --rosa: #e6008b;
+  --rosa-dark: #b8006f;
+  --morkbla: #2f308c;
+  --line: #d5d6e8;
+  --ink: #1c1d3a;
+  --muted: #5b5c78;
+
+  height: 100vh;
+  overflow-y: auto;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #fbfbfe;
+  accent-color: var(--rosa);
+}
+
+.content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.header a {
+  margin-left: auto;
+}
+
+.page h1,
+.page h2 {
+  margin: 0;
+  font-family: "Lobster", cursive;
+  font-weight: 400;
+  color: var(--morkbla);
+}
+.page h2 {
+  margin-bottom: 0.75rem;
+}
+.page a {
+  color: var(--rosa-dark);
+}
+
+.section {
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.page input:not([type="checkbox"], [type="file"]),
+.page select,
+.page button {
+  min-width: 0;
+  max-width: 100%;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.page button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.page .primary {
+  color: #fff;
+  font-weight: 700;
+  background: var(--rosa);
+  border-color: var(--rosa);
+}
+.page .primary:hover:not(:disabled) {
+  background: var(--rosa-dark);
+}
+.page :focus-visible {
+  outline: 2px solid var(--morkbla);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+.form .actions,
+.actions[data-start] {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.page button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--morkbla);
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+.page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.page th {
+  font-size: 0.85rem;
+  text-align: left;
+}
+.page th,
+.page td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+.page tr + tr td,
+.page thead + tbody td {
+  border-top: 1px solid var(--line);
+}
+.page tr[data-editing="true"] {
+  background: #fce5f3;
+}
+
+.blipp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+.blipp + .blipp {
+  border-top: 1px solid var(--line);
+}
+
+.message {
+  grid-column: 1 / -1;
+}
+.message form {
+  margin-top: 0.5rem;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  background: #9a9bb0;
+  border-radius: 50%;
+}
+.status[data-state="online"]::before {
+  background: #1a8f4a;
+}
+.status[data-state="offline"]::before {
+  background: #c81e1e;
+}
+.warning {
+  color: #820c0c;
+}
+
+.contents {
+  max-height: 24rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.contents h3,
+.contents p {
+  margin: 0 0 0.5rem;
+}
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.images li {
+  display: flex;
+  flex-direction: column;
+}
+.images img {
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+  /* Shows both light and dark images */
+  background: #9a9bb0;
+  border-radius: 6px;
+}
+.sound {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+.sound audio {
+  display: block;
+  width: 100%;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.upload {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0;
+}
+.preview {
+  width: 100%;
+  aspect-ratio: 1024 / 748;
+  background: #000;
+  border-radius: 8px;
+}
+
+.note,
+.muted {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  color: #820c0c;
+  background: #ffecec;
+  border: 1px solid #f3b8b8;
+  border-radius: 8px;
+}

@@ -8,6 +8,7 @@ type Props = {
   loading: boolean;
   show: boolean;
   testing: boolean;
+  message: string;
 };
 
 export default React.memo(function IdleScreen({
@@ -15,6 +16,7 @@ export default React.memo(function IdleScreen({
   loading,
   testing,
   show,
+  message,
 }: Props) {
   const {
     backgroundColor,
@@ -56,6 +58,7 @@ export default React.memo(function IdleScreen({
           </p>
         ) : null}
       </div>
+      {message ? <p className={styles.message}>{message}</p> : null}
       <div className={styles.footer} style={{ color: footerFontColor }}>
         <div className={styles.github} data-inverted={!!invertGithub}>
           <FaGithub />

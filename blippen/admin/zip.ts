@@ -11,7 +11,7 @@
 export interface ZipEntry {
   // Path inside the archive, e.g. "public/images/my-theme/cat.png".
   path: string;
-  data: Uint8Array;
+  data: Uint8Array<ArrayBuffer>;
 }
 
 const CRC_TABLE = (() => {
@@ -26,7 +26,7 @@ const CRC_TABLE = (() => {
   return table;
 })();
 
-const crc32 = (bytes: Uint8Array): number => {
+const crc32 = (bytes: Uint8Array<ArrayBuffer>): number => {
   let crc = 0xffffffff;
   for (let i = 0; i < bytes.length; i++) {
     crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
@@ -43,8 +43,8 @@ const FLAG_UTF8 = 0x0800;
 
 export const createZip = (entries: ZipEntry[]): Blob => {
   const encoder = new TextEncoder();
-  const parts: Uint8Array[] = [];
-  const central: Uint8Array[] = [];
+  const parts: Uint8Array<ArrayBuffer>[] = [];
+  const central: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
 
   for (const entry of entries) {
@@ -131,7 +131,17 @@ type DecompressionStreamCtor = new (format: string) => {
   writable: WritableStream;
 };
 
-const inflateRaw = async (bytes: Uint8Array): Promise<Uint8Array> => {
+// A theme is far below these, see the limits in cafesys. A small zip can
+// otherwise unpack to more than the browser has memory for.
+const MAX_ENTRIES = 200;
+const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
+const tooLarge = () =>
+  new Error("Zip-filen är för stor, högst 200 filer och 50 MB.");
+
+const inflateRaw = async (
+  bytes: Uint8Array<ArrayBuffer>,
+  maxSize: number
+): Promise<Uint8Array<ArrayBuffer>> => {
   const Ctor = (globalThis as { DecompressionStream?: DecompressionStreamCtor })
     .DecompressionStream;
   if (!Ctor)
@@ -143,7 +153,21 @@ const inflateRaw = async (bytes: Uint8Array): Promise<Uint8Array> => {
       writable: WritableStream;
     }) => ReadableStream;
   };
-  return new Uint8Array(await new Response(body.pipeThrough(ds)).arrayBuffer());
+  // Counted on the way, as the size given in the zip can be wrong.
+  const reader = body.pipeThrough(ds).getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > maxSize) {
+      void reader.cancel();
+      throw tooLarge();
+    }
+    chunks.push(value);
+  }
+  return new Uint8Array(await new Blob(chunks).arrayBuffer());
 };
 
 export const readZip = async (data: ArrayBuffer): Promise<ZipEntry[]> => {
@@ -153,6 +177,8 @@ export const readZip = async (data: ArrayBuffer): Promise<ZipEntry[]> => {
   const eocd = findEndOfCentralDirectory(view);
   const count = view.getUint16(eocd + 10, true);
   let pos = view.getUint32(eocd + 16, true);
+  if (count > MAX_ENTRIES) throw tooLarge();
+  let sizeLeft = MAX_TOTAL_SIZE;
 
   const entries: ZipEntry[] = [];
   for (let n = 0; n < count; n++) {
@@ -176,16 +202,18 @@ export const readZip = async (data: ArrayBuffer): Promise<ZipEntry[]> => {
     const localNameLength = view.getUint16(localOffset + 26, true);
     const localExtraLength = view.getUint16(localOffset + 28, true);
     const start = localOffset + 30 + localNameLength + localExtraLength;
+    if (compressedSize > sizeLeft) throw tooLarge();
     const raw = bytes.slice(start, start + compressedSize);
 
-    let content: Uint8Array;
+    let content: Uint8Array<ArrayBuffer>;
     if (method === 0) content = raw;
-    else if (method === 8) content = await inflateRaw(raw);
+    else if (method === 8) content = await inflateRaw(raw, sizeLeft);
     else
       throw new Error(
         `Zip-filen använder en komprimering som inte stöds (${method})`
       );
 
+    sizeLeft -= content.length;
     entries.push({ path, data: content });
   }
   return entries;

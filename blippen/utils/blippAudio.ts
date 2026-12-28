@@ -1,3 +1,4 @@
+// Creating one costs nothing, the sound is fetched when played or preloaded.
 export default class BlippAudio {
   private static lastPlayedAudio: HTMLAudioElement | null = null;
   private static uninitializedAudio: HTMLAudioElement[] = [];
@@ -7,7 +8,6 @@ export default class BlippAudio {
   static initAll() {
     if (BlippAudio.uninitializedAudio.length) {
       BlippAudio.uninitializedAudio.forEach((audio) => {
-        /*audio.play()*/
         audio.play().catch(() => {});
         audio.pause();
         audio.currentTime = 0;
@@ -17,18 +17,23 @@ export default class BlippAudio {
     }
   }
 
+  private url: string;
   private htmlAudio?: HTMLAudioElement;
 
   constructor(url: string) {
-    // Audio only works in browser context
-    this.htmlAudio = typeof window === "undefined" ? undefined : new Audio(url);
+    this.url = url;
+  }
 
-    if (this.htmlAudio) {
-      BlippAudio.uninitializedAudio.push(this.htmlAudio);
-    }
+  preload() {
+    // Audio only works in browser context
+    if (this.htmlAudio || typeof window === "undefined") return;
+    this.htmlAudio = new Audio(this.url);
+    this.htmlAudio.preload = "auto";
+    BlippAudio.uninitializedAudio.push(this.htmlAudio);
   }
 
   play() {
+    this.preload();
     if (this.htmlAudio) {
       if (BlippAudio.lastPlayedAudio && !BlippAudio.lastPlayedAudio.paused) {
         BlippAudio.lastPlayedAudio.pause();
@@ -36,7 +41,8 @@ export default class BlippAudio {
       }
       BlippAudio.lastPlayedAudio = this.htmlAudio;
       this.htmlAudio.currentTime = 0.01;
-      this.htmlAudio.play();
+      // A sound that cannot be played should not matter for the blipp.
+      this.htmlAudio.play().catch(() => {});
     }
   }
 }

@@ -1,7 +1,17 @@
 import { CSSProperties, ReactNode } from "react";
 
+// Keeps the elements around so that the browser does not drop the images.
+const preloaded = new Map<string, HTMLImageElement>();
+
+export function preloadImage(url: string) {
+  if (typeof window === "undefined" || preloaded.has(url)) return;
+  const img = new Image();
+  img.src = url;
+  preloaded.set(url, img);
+}
+
+// Creating one costs nothing, the image is fetched when shown or preloaded.
 export default class BlippImage {
-  private htmlImg?: HTMLImageElement;
   private url: string;
   private size: number;
 
@@ -11,9 +21,10 @@ export default class BlippImage {
   constructor(url: string, size = 1) {
     this.url = url;
     this.size = size;
-    // Prefetch image
-    this.htmlImg = typeof window === "undefined" ? undefined : new Image();
-    if (this.htmlImg) this.htmlImg.src = url;
+  }
+
+  preload() {
+    preloadImage(this.url);
   }
 
   getReactNode(): ReactNode {

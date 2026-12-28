@@ -42,3 +42,8 @@
   max-width: 600px;
   display: block;
 }
+
+/* Leaves room for the rank below, so that tall images still fit. */
+.icon[data-ranked="true"] > * {
+  max-height: 112%;
+}

@@ -3,7 +3,6 @@ import BlippAudio from "../utils/blippAudio";
 import BlippImage from "../utils/blippImage";
 import { BaljanColors, OtherColors } from "../constants";
 import {
-  generateDate,
   makeErrorScreen,
   makeMainScreen,
   makeSnowfall,
@@ -393,8 +392,6 @@ const toImageNode = (
 
 // ---
 // Build a live Theme object from the draft using the real helpers.
-// shouldApplyOn is irrelevant for the preview (we force-render), so
-// it just returns false here.
 // ---
 
 type StatusOverrides = NonNullable<Parameters<typeof makeSuccessScreen>[0]>;
@@ -434,7 +431,6 @@ const buildStatusOverrides = (
 export const buildTheme = (draft: DraftTheme, assets: AssetMap = {}): Theme => {
   const theme: Theme = {
     name: draft.name || "preview",
-    shouldApplyOn: () => false,
     mainScreen: makeMainScreen({
       backgroundColor: draft.main.backgroundColor,
       backgroundImage: resolveCss(draft.main.backgroundImage, assets),
@@ -577,18 +573,10 @@ const snowfallCode = (draft: SnowfallDraft): string | null => {
   return `makeSnowfall({\n${lines.join("\n")}\n    })`;
 };
 
-const shouldApplyOnCode = (draft: DraftTheme): string => {
-  if (draft.dateStart && draft.dateEnd)
-    return `generateDate(${q(draft.dateStart)}, ${q(draft.dateEnd)})`;
-  if (draft.dateStart) return `generateDate(${q(draft.dateStart)})`;
-  return `() => false /* TODO: set when this theme should apply */`;
-};
-
 export const generateCode = (draft: DraftTheme): string => {
   const parts: string[] = [];
   parts.push(`  {`);
   parts.push(`    name: ${q(draft.name || "unnamed")},`);
-  parts.push(`    shouldApplyOn: ${shouldApplyOnCode(draft)},`);
   parts.push(`    mainScreen: ${mainCode(draft)},`);
   parts.push(
     `    successScreen: ${statusCode(

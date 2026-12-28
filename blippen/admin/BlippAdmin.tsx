@@ -72,14 +72,14 @@ type Period = { theme: string; scheduled: boolean; start: string; end: string };
 
 // What a blipp will show the coming days, with equal days in a row merged.
 function comingPeriods(
-  { schedule, themes }: Overview,
+  { coming, themes }: Overview,
   blipp: number | null
 ): Period[] {
   // Only the names matter here.
   const uploaded = themes
     .filter((t) => t.live)
     .map(({ name }) => buildTheme({ ...emptyDraft(), name }));
-  const applies = schedule.filter((e) => e.blipp === null || e.blipp === blipp);
+  const applies = coming.filter((e) => e.blipp === null || e.blipp === blipp);
   const periods: Period[] = [];
   const date = new Date();
   date.setHours(12, 0, 0, 0);
@@ -329,8 +329,10 @@ function BlippStatus({ blipp }: { blipp: AdminBlipp }) {
     <div>
       <div className={styles.status} data-state={state}>
         {seen_ago === null
-          ? "Har aldrig hörts av"
-          : `${offline ? "Tyst" : "Igång"}, hördes av ${formatAgo(seen_ago)}`}
+          ? "Ingen kontakt än"
+          : `${offline ? "Tyst" : "Igång"}, senaste kontakt ${formatAgo(
+              seen_ago
+            )}`}
       </div>
       <div className={styles.muted}>
         {showing ? `Visar ${showing}. ` : null}
@@ -418,9 +420,19 @@ function BlippMessage({
   );
 }
 
+const REPEATS = {
+  "": "Nej",
+  yearly: "Varje år",
+  easter: "Varje år, följer påsken",
+};
+
+const formatEntry = ({ next, repeat }: AdminEntry) =>
+  formatPeriod(next.start, next.end) +
+  (repeat ? ` (${REPEATS[repeat].toLowerCase()})` : "");
+
 const emptyEntry = (): EntryInput => {
   const today = toDayString(new Date());
-  return { theme: "", start: today, end: today, blipp: null };
+  return { theme: "", start: today, end: today, blipp: null, repeat: "" };
 };
 
 function Manager({
@@ -443,9 +455,11 @@ function Manager({
   const [notice, setNotice] = useState("");
 
   const today = toDayString(new Date());
-  const byStart = [...schedule].sort((a, b) => a.start.localeCompare(b.start));
-  const current = byStart.filter((e) => e.end >= today);
-  const past = byStart.filter((e) => e.end < today).reverse();
+  const byStart = [...schedule].sort((a, b) =>
+    a.next.start.localeCompare(b.next.start)
+  );
+  const current = byStart.filter((e) => e.next.end >= today);
+  const past = byStart.filter((e) => e.next.end < today).reverse();
 
   const locked = blipps.find((b) => b.id === shownBlipp)?.theme_override;
 
@@ -481,9 +495,9 @@ function Manager({
     if (await run(() => saveEntry(csrf, entry, editing))) stopEditing();
   };
 
-  const onDelete = async ({ id, theme, start, end }: AdminEntry) => {
-    if (!window.confirm(`Ta bort ${theme}, ${formatPeriod(start, end)}?`))
-      return;
+  const onDelete = async (e: AdminEntry) => {
+    const { id, theme } = e;
+    if (!window.confirm(`Ta bort ${theme}, ${formatEntry(e)}?`)) return;
     if ((await run(() => deleteEntry(csrf, id))) && editing === id)
       stopEditing();
   };
@@ -505,7 +519,7 @@ function Manager({
     const start = isDay(dateStart) ? dateStart : today;
     const end = isDay(dateEnd) && dateEnd >= start ? dateEnd : start;
     setEditing(null);
-    setEntry({ theme: name.trim(), start, end, blipp: null });
+    setEntry({ theme: name.trim(), start, end, blipp: null, repeat: "" });
     scheduleForm.current?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -531,7 +545,7 @@ function Manager({
           ? null
           : " (finns inte)"}
       </td>
-      <td>{formatPeriod(e.start, e.end)}</td>
+      <td>{formatEntry(e)}</td>
       <td>{blippName(e.blipp)}</td>
       <td className={styles.muted}>{e.by}</td>
       <td className={styles.actions}>
@@ -539,9 +553,9 @@ function Manager({
           type="button"
           disabled={busy}
           onClick={() => {
-            const { theme, start, end, blipp } = e;
+            const { theme, start, end, blipp, repeat } = e;
             setEditing(e.id);
-            setEntry({ theme, start, end, blipp });
+            setEntry({ theme, start, end, blipp, repeat });
           }}
         >
           Ändra
@@ -691,6 +705,22 @@ function Manager({
               ))}
             </select>
           </label>
+          <label>
+            Upprepa
+            <select
+              value={entry.repeat}
+              onChange={(e) => {
+                const repeat = e.target.value as EntryInput["repeat"];
+                setEntry({ ...entry, repeat });
+              }}
+            >
+              {Object.entries(REPEATS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className={styles.actions}>
             <button className={styles.primary} disabled={busy}>
               {editing === null ? "Lägg till" : "Spara"}
@@ -703,29 +733,42 @@ function Manager({
           </div>
         </form>
         <p className={styles.note}>
-          Schemat går före datumen i koden. Välj <b>default</b> för att stänga
-          av ett tema vissa dagar. Överlappar flera rader vinner den som gäller
-          en viss blipp, därefter den som börjar senast.
+          Överlappar flera rader vinner den som gäller en viss blipp, sedan den
+          som inte upprepas och sist den som börjar senast. Välj <b>default</b>{" "}
+          för att stänga av ett tema vissa dagar.
         </p>
 
-        {current.length ? (
-          <div className={styles.tableWrapper}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Tema</th>
-                  <th>Dagar</th>
-                  <th>Blipp</th>
-                  <th>Av</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>{current.map(entryRow)}</tbody>
-            </table>
-          </div>
-        ) : (
-          <p>Inget är schemalagt.</p>
-        )}
+        <div className={styles.tableWrapper}>
+          <table>
+            <thead>
+              <tr>
+                <th>Tema</th>
+                <th>Dagar</th>
+                <th>Blipp</th>
+                <th>Av</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {current.map(entryRow)}
+              <tr>
+                <td>
+                  <a
+                    href={previewUrl("default", showRank)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    default
+                  </a>
+                </td>
+                <td>Resten av tiden</td>
+                <td>Alla blippar</td>
+                <td />
+                <td />
+              </tr>
+            </tbody>
+          </table>
+        </div>
         {past.length ? (
           <details>
             <summary>Tidigare ({past.length})</summary>
@@ -843,7 +886,7 @@ function Manager({
                       {p.theme}
                     </a>
                   </td>
-                  <td>{p.scheduled ? "Schemat" : "Koden"}</td>
+                  <td>{p.scheduled ? "Schemat" : "Inget schemalagt"}</td>
                 </tr>
               ))}
             </tbody>

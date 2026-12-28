@@ -8,21 +8,19 @@ import {
   makeErrorScreen,
   makeSuccessScreen,
   makeMainScreen,
-  generateDate,
 } from "./utils/themeHelpers";
 import { Theme, ThemeSchedule } from "./utils/types";
-import { getSemlaDay, toDayString } from "./utils/utils";
+import { toDayString } from "./utils/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import Bokeh from "./components/Bokeh";
 
 // Add any themes to this list.
 //
-// shouldApplyOn is the built-in date for the theme. What has been scheduled on
-// /admin goes first, so there is no need to change it here to move a theme.
+// When they are shown is set on /admin. The last one is shown the rest of the
+// time.
 const themes: Theme[] = [
   {
     name: "BlippenWrapped",
-    shouldApplyOn: generateDate("2026-12-01", "2026-12-03"),
     mainScreen: makeMainScreen({
       backgroundColor: "#e00000",
       backgroundImage: "linear-gradient(180deg, #2f308c 0%, #e6008b 100%)",
@@ -55,7 +53,6 @@ const themes: Theme[] = [
 
   {
     name: "styret-vt27",
-    shouldApplyOn: generateDate("2026-10-26", "2026-11-06"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/styret-vt27/Blipptema.webp)",
       title: "",
@@ -100,7 +97,6 @@ const themes: Theme[] = [
   },
   {
     name: "kaffekort-på-nätet",
-    shouldApplyOn: generateDate("2026-09-28", "2026-10-02"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/kaffekort-p-n-tet/blipptema.png)",
       title: "",
@@ -122,7 +118,6 @@ const themes: Theme[] = [
   },
   {
     name: "Lemans2026",
-    shouldApplyOn: generateDate("2026-09-23", "2026-09-26"),
     mainScreen: makeMainScreen({
       backgroundColor: "#0f0db5",
       backgroundImage: "url(/images/le-mans-2026/baljan_bakgrund.png)",
@@ -149,7 +144,6 @@ const themes: Theme[] = [
   },
   {
     name: "draget26",
-    shouldApplyOn: generateDate("2026-09-18"),
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/draget-blipp/Baljan_blipp_bakgrund.png)",
       title: "",
@@ -177,7 +171,6 @@ const themes: Theme[] = [
   },
   {
     name: "flamman2026",
-    shouldApplyOn: generateDate("2026-04-13", "2026-04-19"),
     mainScreen: makeMainScreen({
       invertGithub: true,
       title: (
@@ -206,7 +199,6 @@ const themes: Theme[] = [
   },
   {
     name: "VSR2026",
-    shouldApplyOn: generateDate("2026-02-02", "2026-02-08"),
     mainScreen: makeMainScreen({
       invertGithub: true,
       title: "",
@@ -228,7 +220,6 @@ const themes: Theme[] = [
   },
   {
     name: "wrapped",
-    shouldApplyOn: generateDate("2025-12-14", "2025-12-19"),
     mainScreen: makeMainScreen({
       backgroundColor: BaljanColors.DarkBlue,
       title: (
@@ -286,7 +277,6 @@ const themes: Theme[] = [
   },
   {
     name: "halloween",
-    shouldApplyOn: generateDate("2025-10-31"),
     mainScreen: makeMainScreen({
       backgroundColor: "#000",
       title: (show: boolean) => {
@@ -337,7 +327,6 @@ const themes: Theme[] = [
   },
   {
     name: "jeblipp",
-    shouldApplyOn: generateDate("2025-10-22"),
     mainScreen: makeMainScreen({
       backgroundColor: "#fffbbeff",
       title: (
@@ -432,7 +421,6 @@ const themes: Theme[] = [
   },
   {
     name: "kaffetsdag",
-    shouldApplyOn: generateDate("2025-10-01"),
     mainScreen: makeMainScreen({
       title: (
         <p>
@@ -520,13 +508,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "ölstopet-2025",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() == 2025 &&
-        date.getMonth() == 4 &&
-        date.getDate() == 8
-      );
-    },
     snowfall: makeSnowfall({
       content: [
         new BlippImage("/images/ölstopet-2025/snowflake1.svg"),
@@ -563,13 +544,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "olstopet26",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() == 2026 &&
-        date.getMonth() == 4 &&
-        date.getDate() == 13
-      );
-    },
     snowfall: makeSnowfall({
       content: [new BlippImage("/images/ölstopet-2026/Fm-Ölstopet.png")],
       randomRotation: true,
@@ -595,14 +569,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "recruiting-ht25",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 2 &&
-        date.getDate() >= 17 &&
-        date.getDate() <= 30 &&
-        date.getFullYear() === 2025
-      );
-    },
 
     mainScreen: makeMainScreen({
       backgroundImage: "url(/images/styret-ht25/padda.jpg)",
@@ -674,13 +640,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "dammsug",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2025 &&
-        date.getMonth() === 2 &&
-        date.getDate() === 7
-      );
-    },
 
     successScreen: makeSuccessScreen(
       {
@@ -710,13 +669,6 @@ const themes: Theme[] = [
   //==================
   {
     name: "hardlabor",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2025 &&
-        date.getMonth() === 9 &&
-        date.getDate() === 13
-      );
-    },
 
     successScreen: makeSuccessScreen(
       {
@@ -749,14 +701,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "donken",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() == 2025 &&
-        date.getMonth() == 1 &&
-        date.getDate() === 26 &&
-        date.getHours() < 12
-      );
-    },
 
     successScreen: makeSuccessScreen({
       fontColor: BaljanColors.White,
@@ -781,13 +725,6 @@ const themes: Theme[] = [
 
   {
     name: "LeMans2025",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2025 &&
-        date.getMonth() === 8 &&
-        date.getDate() === 23
-      );
-    },
     mainScreen: makeMainScreen({
       title: "",
       backgroundColor: "#212427ff",
@@ -824,11 +761,6 @@ const themes: Theme[] = [
   /* Deleted sounds, can be found in google drive
   {
     name: "VSR2024",
-    shouldApplyOn: (date) => {
-      return  date.getFullYear() == 2024 &&
-              date.getMonth() == 2 &&
-              date.getDate() == 2;
-    },
     mainScreen: makeMainScreen({
       title: "",
       backgroundColor: "#000000",
@@ -886,14 +818,6 @@ const themes: Theme[] = [
 
   {
     name: "VSR2025",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2025 &&
-        date.getMonth() === 1 && // February (0-based index, so January = 0, February = 1)
-        date.getDate() >= 4 &&
-        date.getDate() <= 6
-      );
-    },
 
     mainScreen: makeMainScreen({
       title: "",
@@ -917,9 +841,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "pi",
-    shouldApplyOn: (date) => {
-      return date.getMonth() === 2 && date.getDate() === 14;
-    },
 
     successScreen: makeSuccessScreen(
       {
@@ -963,13 +884,6 @@ const themes: Theme[] = [
   /*
   {
     name: "Skifte2024",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2024 &&
-        date.getMonth() === 3 &&
-        date.getDate() === 29
-      );
-    },
     mainScreen: makeMainScreen({
       title: "Baljan on Camp",
       backgroundImage: "url(/images/M55/both.png)",
@@ -1004,9 +918,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "christmas",
-    shouldApplyOn: (date) => {
-      return date.getMonth() === 11; // 11 means december (January is 0)
-    },
     mainScreen: makeMainScreen({
       backgroundColor: "#d42426",
       titleFontColor: BaljanColors.White,
@@ -1036,9 +947,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "valentine",
-    shouldApplyOn: (date) => {
-      return date.getMonth() === 1 && date.getDate() === 14;
-    },
 
     mainScreen: makeMainScreen({
       backgroundColor: "#ffc0cb",
@@ -1070,14 +978,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "semla",
-    shouldApplyOn: (date) => {
-      const semlaDay = getSemlaDay(date.getFullYear());
-
-      return (
-        date.getMonth() === semlaDay.getMonth() &&
-        date.getDate() === semlaDay.getDate()
-      );
-    },
     successScreen: makeSuccessScreen({
       image: new BlippImage("/images/bakelser/semla.png"),
     }),
@@ -1097,9 +997,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "kanelbulle",
-    shouldApplyOn: (date) => {
-      return date.getMonth() === 9 && date.getDate() === 5;
-    },
     successScreen: makeSuccessScreen({
       image: new BlippImage("/images/bakelser/kanelbulle.png"),
       sound: [new BlippAudio("/sounds/Kanelbulle/swedishfika.mp3")],
@@ -1122,13 +1019,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "chokladboll",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 4 &&
-        date.getDate() === 11 &&
-        date.getFullYear() === 2023
-      );
-    },
     mainScreen: makeMainScreen({
       title: "Chokladbollens dag",
       titleFontColor: BaljanColors.White,
@@ -1168,14 +1058,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "recruiting",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2026 &&
-        date.getMonth() === 3 &&
-        date.getDate() >= 1 &&
-        date.getDate() <= 3
-      );
-    },
 
     mainScreen: makeMainScreen({
       backgroundImage: `linear-gradient(0deg, ${BaljanColors.BrightBlue} 0%, ${BaljanColors.DarkBlue} 100%)`,
@@ -1232,13 +1114,6 @@ const themes: Theme[] = [
   /*
   {
     name: "kaffekrok",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 10 &&
-        date.getDate() === 18 &&
-        date.getFullYear() === 2021
-      );
-    },
 
     mainScreen: makeMainScreen(),
     successScreen: makeSuccessScreen({
@@ -1252,18 +1127,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "easter",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 2 &&
-        date.getDate() === 31 &&
-        date.getFullYear() === 2026
-      );
-      //const easterDay = getEaster(date.getFullYear());
-      //const weekBfEaster = getEaster(date.getFullYear());
-      //weekBfEaster.setDate(weekBfEaster.getDate() - 8);
-
-      //return date < easterDay && date > weekBfEaster;
-    },
 
     mainScreen: makeMainScreen({
       backgroundColor: "#ffc0cb",
@@ -1316,13 +1179,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "turtle",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 1 &&
-        date.getDate() === 4 &&
-        date.getFullYear() === 2022
-      );
-    },
 
     mainScreen: makeMainScreen(),
     successScreen: makeSuccessScreen({
@@ -1337,13 +1193,6 @@ const themes: Theme[] = [
   /* Deleted sounds, can be found in google drive
   {
     name: "VSR2023",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 1 &&
-        date.getDate() === 3 &&
-        date.getFullYear() === 2023
-      );
-    },
 
     mainScreen: makeMainScreen({
       title: "",
@@ -1405,13 +1254,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "UK2026",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() === 2026 &&
-        date.getMonth() === 4 &&
-        [11, 12, 15].includes(date.getDate())
-      );
-    },
     mainScreen: makeMainScreen({
       title: (
         <div
@@ -1455,7 +1297,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "lattol",
-    shouldApplyOn: () => false,
 
     mainScreen: makeMainScreen({
       title: "Blippa Lättöl 1kr!",
@@ -1473,13 +1314,6 @@ const themes: Theme[] = [
 
   {
     name: "kafferepet",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 8 &&
-        date.getDate() === 19 &&
-        date.getFullYear() === 2025
-      );
-    },
 
     mainScreen: makeMainScreen({
       title: "",
@@ -1504,13 +1338,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "coffe",
-    shouldApplyOn: (date) => {
-      return (
-        date.getMonth() === 8 &&
-        date.getDate() === 29 &&
-        date.getFullYear() === 2023
-      );
-    },
 
     mainScreen: makeMainScreen({
       title: "Kaffets dag, halvet priset!!",
@@ -1533,14 +1360,6 @@ const themes: Theme[] = [
 
   {
     name: "player",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() == 2023 &&
-        date.getMonth() === 10 &&
-        date.getDate() > 23 &&
-        date.getDate() < 28
-      );
-    },
     successScreen: makeSuccessScreen({}),
 
     mainScreen: makeMainScreen({
@@ -1553,13 +1372,6 @@ const themes: Theme[] = [
 
   {
     name: "orange",
-    shouldApplyOn: (date) => {
-      return (
-        date.getFullYear() == 2025 &&
-        date.getMonth() === 10 &&
-        date.getDate() === 25
-      );
-    },
     mainScreen: makeMainScreen({
       backgroundColor: "#F08000",
       titleFontColor: BaljanColors.DarkBlue,
@@ -1575,7 +1387,6 @@ const themes: Theme[] = [
   // ---
   {
     name: "default",
-    shouldApplyOn: () => true,
     mainScreen: makeMainScreen(),
     successScreen: makeSuccessScreen(),
     errorScreen: makeErrorScreen(),
@@ -1593,7 +1404,7 @@ const findTheme = (name: string | undefined, uploaded: Theme[]) =>
 
 export const defaultTheme = themes[themes.length - 1];
 
-// The theme for a given day: what is scheduled on /admin, then the dates above.
+// The theme for a given day, going by what is scheduled on /admin.
 // The schedule is sorted by the backend, so the first entry that matches wins.
 // Entries for themes this version does not have are skipped.
 export function themeOn(
@@ -1606,10 +1417,7 @@ export function themeOn(
     if (theme && entry.start <= day && day <= entry.end)
       return { theme, scheduled: true };
   }
-  return {
-    theme: themes.find((theme) => theme.shouldApplyOn(date)) ?? defaultTheme,
-    scheduled: false,
-  };
+  return { theme: defaultTheme, scheduled: false };
 }
 
 export function selectTheme(

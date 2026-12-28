@@ -854,6 +854,7 @@ const buildReadme = (
     "2. Klistra in objektet nedan i themes-arrayen i blippen/themes.tsx.",
     "3. Ta bort den här filen och tema.json (tema.json används bara av",
     "   Temabyggaren för att kunna öppna zip-filen igen).",
+    "4. När temat ska visas ställs in i blippens schema.",
     "",
     "--- klistra in i themes.tsx ---",
     "",

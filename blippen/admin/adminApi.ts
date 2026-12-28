@@ -5,6 +5,8 @@ import { DraftTheme } from "./draft";
 export type AdminEntry = ScheduleEntry & {
   id: number;
   blipp: number | null; // null means every blipp
+  repeat: "" | "yearly" | "easter"; // easter: as far from Easter every year
+  next: ScheduleEntry; // the time it is on now or next, or was on last
   by: string;
 };
 
@@ -39,7 +41,9 @@ export type Overview = {
   blipps: AdminBlipp[];
   uploads: boolean; // whether cafesys can store themes
   themes: AdminTheme[];
-  schedule: AdminEntry[]; // the entry that wins first
+  schedule: AdminEntry[];
+  // Every time something is on, the one that wins first
+  coming: (ScheduleEntry & { blipp: number | null })[];
 };
 
 export type OverviewResult =
@@ -105,7 +109,7 @@ async function send(
   throw new Error(data?.message ?? "Något gick fel, ladda om och försök igen.");
 }
 
-export type EntryInput = Omit<AdminEntry, "id" | "by">;
+export type EntryInput = Omit<AdminEntry, "id" | "by" | "next">;
 
 export const saveEntry = (
   csrfToken: string,

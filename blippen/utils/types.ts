@@ -124,7 +124,6 @@ export type SnowfallSelector = () => Snowfall;
 
 export interface Theme {
   name: string;
-  shouldApplyOn(date: Date): boolean;
   mainScreen: MainScreenSelector;
   successScreen: StatusScreenSelector;
   errorScreen: StatusScreenSelector;

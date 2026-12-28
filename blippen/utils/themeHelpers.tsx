@@ -189,11 +189,3 @@ export const makeSnowfall =
       content: options.content[i % options.content.length],
     }),
   });
-
-// Matches every day from start to end, both included, or just start.
-export const generateDate =
-  (start: string, end: string = start) =>
-  (date: Date) => {
-    const day = toDayString(date);
-    return start <= day && day <= end;
-  };

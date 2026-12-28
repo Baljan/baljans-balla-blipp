@@ -25,6 +25,19 @@ Example of an url with valid parameters `http://localhost:3000/?testing&theme=ch
 
 A blipp fetches its settings every five minutes and reloads itself once a day. Set `SLACK_BLIPP_WEBHOOK_URL` in cafesys to be told in Slack when one goes quiet.
 
+## Maintenance
+
+Replace it when it expires, (once every year)
+
+1. On GitHub, go to Settings → Developer settings → Fine-grained tokens → Generate new token.
+2. Choose Baljan as the resource owner and select only the blipp-teman repository.
+3. Give it Contents: Read and write and set an expiry date.
+4. Copy the token. It is only shown once.
+5. Open the app on Heroku, go to Settings → Config Vars, and paste it in as BLIPP_THEMES_TOKEN. Heroku restarts the app automatically.
+6. Test it by uploading a theme on the admin page, then delete the old token on GitHub.
+
+If it expires, the blipps and purchases keep working as usual, but new themes can't be uploaded.
+
 ## Contributors
 
 - Gustav Blomér ([@gustavkj](https://github.com/gustavkj))
@@ -32,3 +45,4 @@ A blipp fetches its settings every five minutes and reloads itself once a day. S
 - Olle Vidner ([@ovidner](https://github.com/ovidner))
 - Tobias Lundgren ([@lundgren2](https://github.com/lundgren2))
 - Emil Nilsson ([@emil19](https://github.com/emil19))
+- Jens Karlsson ([@jenskarlsson04](https://github.com/jenskarlsson04))

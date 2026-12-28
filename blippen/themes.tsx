@@ -40,10 +40,10 @@ const themes: Theme[] = [
     errorScreen: makeErrorScreen(),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/blippenwrapped/snow.PNG", 0.5),
-        new BlippImage("/images/blippenwrapped/snow.PNG", 1),
-        new BlippImage("/images/blippenwrapped/snow.PNG", 1.5),
-        new BlippImage("/images/blippenwrapped/snow.PNG", 2),
+        new BlippImage("/images/blippenwrapped/snow.webp", 0.5),
+        new BlippImage("/images/blippenwrapped/snow.webp", 1),
+        new BlippImage("/images/blippenwrapped/snow.webp", 1.5),
+        new BlippImage("/images/blippenwrapped/snow.webp", 2),
       ],
       size: 2,
       randomRotation: true,
@@ -98,19 +98,19 @@ const themes: Theme[] = [
   {
     name: "kaffekort-på-nätet",
     mainScreen: makeMainScreen({
-      backgroundImage: "url(/images/kaffekort-p-n-tet/blipptema.png)",
+      backgroundImage: "url(/images/kaffekort-p-n-tet/blipptema.webp)",
       title: "",
     }),
     successScreen: makeSuccessScreen({
       backgroundColor: "#000",
       fontColor: "#0f0",
-      image: new BlippImage("/images/kaffekort-p-n-tet/checkmark.png", 0.6),
+      image: new BlippImage("/images/kaffekort-p-n-tet/checkmark.webp", 0.6),
     }),
     errorScreen: makeErrorScreen(),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/kaffekort-p-n-tet/gult kaffekort.png"),
-        new BlippImage("/images/kaffekort-p-n-tet/blått kaffekort.png"),
+        new BlippImage("/images/kaffekort-p-n-tet/gult kaffekort.webp"),
+        new BlippImage("/images/kaffekort-p-n-tet/blått kaffekort.webp"),
       ],
       size: 1,
       randomRotation: true,
@@ -120,24 +120,24 @@ const themes: Theme[] = [
     name: "Lemans2026",
     mainScreen: makeMainScreen({
       backgroundColor: "#0f0db5",
-      backgroundImage: "url(/images/le-mans-2026/baljan_bakgrund.png)",
+      backgroundImage: "url(/images/le-mans-2026/baljan_bakgrund.webp)",
       title: "",
     }),
     successScreen: makeSuccessScreen({
-      backgroundImage: "url(/images/le-mans-2026/BALJAN_BLIPP_GODKÄND_2.png)",
+      backgroundImage: "url(/images/le-mans-2026/BALJAN_BLIPP_GODKÄND_2.webp)",
       sound: new BlippAudio("/sounds/le-mans-2026/Tagga_Le_Mans_7.m4a"),
       image: null,
     }),
     errorScreen: makeErrorScreen({
-      backgroundImage: "url(/images/le-mans-2026/BALJAN_BLIPP_NEKAD.png)",
+      backgroundImage: "url(/images/le-mans-2026/BALJAN_BLIPP_NEKAD.webp)",
       fontColor: "#820c0c",
       sound: new BlippAudio("/sounds/le-mans-2026/Tagga_Le_Mans_8.m4a"),
       image: null,
     }),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/le-mans-2026/FM_LOGGA_RUND_PNG.png", 0.7),
-        new BlippImage("/images/le-mans-2026/TRAMBIL_VEKTOR_baljan.png", 1.5),
+        new BlippImage("/images/le-mans-2026/FM_LOGGA_RUND_PNG.webp", 0.7),
+        new BlippImage("/images/le-mans-2026/TRAMBIL_VEKTOR_baljan.webp", 1.5),
       ],
       count: 5,
     }),
@@ -145,22 +145,22 @@ const themes: Theme[] = [
   {
     name: "draget26",
     mainScreen: makeMainScreen({
-      backgroundImage: "url(/images/draget-blipp/Baljan_blipp_bakgrund.png)",
+      backgroundImage: "url(/images/draget-blipp/Baljan_blipp_bakgrund.webp)",
       title: "",
       invertGithub: true,
     }),
     successScreen: makeSuccessScreen({
-      backgroundImage: "url(/images/draget-blipp/Baljan_blipp.png)",
+      backgroundImage: "url(/images/draget-blipp/Baljan_blipp.webp)",
       fontColor: "#6ccd51",
     }),
     errorScreen: makeErrorScreen(),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/draget-blipp/Blomma_1.png"),
-        new BlippImage("/images/draget-blipp/Blomma_2.png"),
-        new BlippImage("/images/draget-blipp/Blomma_3.png"),
-        new BlippImage("/images/draget-blipp/Blomma_4.png"),
-        new BlippImage("/images/draget-blipp/Blomma_5.png"),
+        new BlippImage("/images/draget-blipp/Blomma_1.webp"),
+        new BlippImage("/images/draget-blipp/Blomma_2.webp"),
+        new BlippImage("/images/draget-blipp/Blomma_3.webp"),
+        new BlippImage("/images/draget-blipp/Blomma_4.webp"),
+        new BlippImage("/images/draget-blipp/Blomma_5.webp"),
       ],
       size: 5,
       count: 25,
@@ -202,17 +202,17 @@ const themes: Theme[] = [
     mainScreen: makeMainScreen({
       invertGithub: true,
       title: "",
-      backgroundImage: "url(/images/VSR2026/Baljanblipp26-1.png)",
+      backgroundImage: "url(/images/VSR2026/Baljanblipp26-1.webp)",
     }),
     successScreen: makeSuccessScreen({
       backgroundColor: "#212427ff",
-      backgroundImage: "url(/images/VSR2026/Baljanblipp26-3.png)",
+      backgroundImage: "url(/images/VSR2026/Baljanblipp26-3.webp)",
       image: null,
       sound: new BlippAudio("/sounds/VSR2026/baljanblippgodkant.mp3"),
       fontColor: "white",
     }),
     errorScreen: makeErrorScreen({
-      backgroundImage: "url(/images/VSR2026/Baljanblipp26-2.png)",
+      backgroundImage: "url(/images/VSR2026/Baljanblipp26-2.webp)",
       sound: new BlippAudio("/sounds/VSR2026/baljanblippNekad.mp3"),
       image: null,
       fontColor: "white",
@@ -350,7 +350,7 @@ const themes: Theme[] = [
                   scale: "1.2",
                   filter: "blur(6px)",
                 }}
-                src="/images/jeblipp/rotate.png"
+                src="/images/jeblipp/rotate.webp"
                 alt=""
                 animate={{ rotate: 360 }}
                 transition={{
@@ -368,7 +368,7 @@ const themes: Theme[] = [
                 position: "relative",
                 scale: "1.2",
               }}
-              src="/images/jeblipp/jens-shadow.png"
+              src="/images/jeblipp/jens-shadow.webp"
               alt=""
             />
             <div style={{ position: "relative", textAlign: "center" }}>
@@ -396,23 +396,23 @@ const themes: Theme[] = [
     ),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/jeblipp/confetti01.png"),
-        new BlippImage("/images/jeblipp/confetti03.png"),
-        new BlippImage("/images/jeblipp/confetti05.png"),
-        new BlippImage("/images/jeblipp/confetti07.png"),
-        new BlippImage("/images/jeblipp/confetti09.png"),
-        new BlippImage("/images/jeblipp/confetti11.png"),
-        new BlippImage("/images/jeblipp/confetti13.png"),
-        new BlippImage("/images/jeblipp/confetti15.png"),
-        new BlippImage("/images/jeblipp/confetti17.png"),
-        new BlippImage("/images/jeblipp/confetti02.png"),
-        new BlippImage("/images/jeblipp/confetti04.png"),
-        new BlippImage("/images/jeblipp/confetti06.png"),
-        new BlippImage("/images/jeblipp/confetti08.png"),
-        new BlippImage("/images/jeblipp/confetti10.png"),
-        new BlippImage("/images/jeblipp/confetti12.png"),
-        new BlippImage("/images/jeblipp/confetti14.png"),
-        new BlippImage("/images/jeblipp/confetti16.png"),
+        new BlippImage("/images/jeblipp/confetti01.webp"),
+        new BlippImage("/images/jeblipp/confetti03.webp"),
+        new BlippImage("/images/jeblipp/confetti05.webp"),
+        new BlippImage("/images/jeblipp/confetti07.webp"),
+        new BlippImage("/images/jeblipp/confetti09.webp"),
+        new BlippImage("/images/jeblipp/confetti11.webp"),
+        new BlippImage("/images/jeblipp/confetti13.webp"),
+        new BlippImage("/images/jeblipp/confetti15.webp"),
+        new BlippImage("/images/jeblipp/confetti17.webp"),
+        new BlippImage("/images/jeblipp/confetti02.webp"),
+        new BlippImage("/images/jeblipp/confetti04.webp"),
+        new BlippImage("/images/jeblipp/confetti06.webp"),
+        new BlippImage("/images/jeblipp/confetti08.webp"),
+        new BlippImage("/images/jeblipp/confetti10.webp"),
+        new BlippImage("/images/jeblipp/confetti12.webp"),
+        new BlippImage("/images/jeblipp/confetti14.webp"),
+        new BlippImage("/images/jeblipp/confetti16.webp"),
       ],
       size: 2,
       count: 100,
@@ -438,45 +438,45 @@ const themes: Theme[] = [
 
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/mr-bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
-        new BlippImage("/images/kaffetsdag/bean.png"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/mr-bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
+        new BlippImage("/images/kaffetsdag/bean.webp"),
       ],
       size: 2.7,
       randomRotation: true,
@@ -545,14 +545,14 @@ const themes: Theme[] = [
   {
     name: "olstopet26",
     snowfall: makeSnowfall({
-      content: [new BlippImage("/images/ölstopet-2026/Fm-Ölstopet.png")],
+      content: [new BlippImage("/images/ölstopet-2026/Fm-Ölstopet.webp")],
       randomRotation: true,
       count: 6,
       size: 2,
     }),
     mainScreen: makeMainScreen({
       title: "",
-      backgroundImage: "url(/images/ölstopet-2026/BaljanBakgrund.png)",
+      backgroundImage: "url(/images/ölstopet-2026/BaljanBakgrund.webp)",
     }),
     errorScreen: makeErrorScreen({
       sound: [
@@ -561,80 +561,9 @@ const themes: Theme[] = [
       ],
     }),
     successScreen: makeSuccessScreen({
-      image: new BlippImage("/images/ölstopet-2026/Baljanbild.png"),
+      image: new BlippImage("/images/ölstopet-2026/Baljanbild.webp"),
     }),
   },
-  // ---
-  // Sök Styret HT25
-  // ---
-  {
-    name: "recruiting-ht25",
-
-    mainScreen: makeMainScreen({
-      backgroundImage: "url(/images/styret-ht25/padda.jpg)",
-      title: "",
-      infoFontColor: BaljanColors.White,
-    }),
-
-    successScreen: makeSuccessScreen({
-      // backgroundColor: "white",
-      sound: [
-        new BlippAudio("/sounds/funny-sounds/cykelklocka.wav"),
-        new BlippAudio("/sounds/funny-sounds/wow.mp3"),
-        new BlippAudio("/sounds/funny-sounds/hurra.mp3"),
-        new BlippAudio("/sounds/funny-sounds/giggle.mp3"),
-        new BlippAudio("/sounds/funny-sounds/clownhorn.wav"),
-        new BlippAudio("/sounds/funny-sounds/clownsqueky.wav"),
-        new BlippAudio("/sounds/funny-sounds/kid.wav"),
-        new BlippAudio("/sounds/funny-sounds/wopi.mp3"),
-      ],
-
-      image: [
-        new BlippImage("/images/styret-ht25/affe.png"),
-        new BlippImage("/images/styret-ht25/elsa.png"),
-        new BlippImage("/images/styret-ht25/hanna.png"),
-        new BlippImage("/images/styret-ht25/johan.png"),
-        new BlippImage("/images/styret-ht25/maja.png"),
-        new BlippImage("/images/styret-ht25/thomas.png"),
-        new BlippImage("/images/styret-ht25/angela.png"),
-        new BlippImage("/images/styret-ht25/emma.png"),
-        new BlippImage("/images/styret-ht25/hedda.png"),
-        new BlippImage("/images/styret-ht25/josie.png"),
-        new BlippImage("/images/styret-ht25/molly.png"),
-        new BlippImage("/images/styret-ht25/viktor.png"),
-        new BlippImage("/images/styret-ht25/cajsa.png"),
-        new BlippImage("/images/styret-ht25/erica.png"),
-        new BlippImage("/images/styret-ht25/henry.png"),
-        new BlippImage("/images/styret-ht25/limpan.png"),
-        new BlippImage("/images/styret-ht25/öbbe.png"),
-        new BlippImage("/images/styret-ht25/elin.png"),
-        new BlippImage("/images/styret-ht25/frida.png"),
-        new BlippImage("/images/styret-ht25/jens.png"),
-        new BlippImage("/images/styret-ht25/lukas.png"),
-        new BlippImage("/images/styret-ht25/olle.png"),
-      ],
-    }),
-
-    errorScreen: makeErrorScreen({}),
-
-    snowfall: makeSnowfall({
-      content: [
-        new BlippImage("/images/styret-ht25/kleggbert2.svg"),
-        "Sök",
-        "Baljan",
-        "Bajen",
-        "Styrelsen",
-        new BlippImage("/images/styret-ht25/kleggbert2.svg"),
-        "Sök",
-        "Blajan",
-        "Bajan",
-        "Styret",
-        new BlippImage("/images/styret-ht25/kleggbert2.svg"),
-      ],
-      size: 0.8,
-    }),
-  },
-
   // ---
   // Punschrullens dag
   // ---
@@ -644,7 +573,7 @@ const themes: Theme[] = [
     successScreen: makeSuccessScreen(
       {
         fontColor: BaljanColors.White,
-        image: [new BlippImage("/images/dammsug/punschrulle.png")],
+        image: [new BlippImage("/images/dammsug/punschrulle.webp")],
         sound: [
           new BlippAudio("/sounds/dammsug/vacuum.wav"),
           new BlippAudio("/sounds/dammsug/ingen_is.mp3"),
@@ -674,7 +603,7 @@ const themes: Theme[] = [
       {
         fontColor: BaljanColors.White,
         backgroundImage: `linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, ${BaljanColors.BrightBlue} 150%)`,
-        image: [new BlippImage("/images/chokladboll/tray.png")],
+        image: [new BlippImage("/images/chokladboll/tray.webp")],
         sound: [
           new BlippAudio("/sounds/classy/jetaime.mp3"),
           new BlippAudio("/sounds/classy/oui.mp3"),
@@ -704,7 +633,7 @@ const themes: Theme[] = [
 
     successScreen: makeSuccessScreen({
       fontColor: BaljanColors.White,
-      //  backgroundImage: "url(/images/donken/bakgrund.jpg)",
+      //  backgroundImage: "url(/images/donken/bakgrund.webp)",
       sound: [new BlippAudio("/sounds/donken/beep.mp3")],
     }),
 
@@ -712,7 +641,7 @@ const themes: Theme[] = [
       title: "",
       backgroundColor: "#325faa",
       titleFontColor: BaljanColors.White,
-      backgroundImage: "url(/images/donken/bakgrund.jpg)",
+      backgroundImage: "url(/images/donken/bakgrund.webp)",
     }),
     errorScreen: makeErrorScreen({
       backgroundImage: `linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, ${OtherColors.DarkRed} 50%, rgba(0, 0, 0, 1) 100%)`,
@@ -734,7 +663,7 @@ const themes: Theme[] = [
     successScreen: makeSuccessScreen({
       backgroundColor: "#212427ff",
       fontColor: "#EC648C",
-      image: [new BlippImage("images/LeMans25/Baljanbild.png")],
+      image: [new BlippImage("images/LeMans25/Baljanbild.webp")],
       sound: [
         new BlippAudio("sounds/LeMans25/snyggduär.m4a"),
         new BlippAudio("sounds/LeMans25/taggakaffe.m4a"),
@@ -749,8 +678,8 @@ const themes: Theme[] = [
     snowfall: makeSnowfall({
       size: 2,
       content: [
-        new BlippImage("images/LeMans25/Magnetbaljan2.png"),
-        new BlippImage("images/LeMans25/Baljan3fmlogga.png"),
+        new BlippImage("images/LeMans25/Magnetbaljan2.webp"),
+        new BlippImage("images/LeMans25/Baljan3fmlogga.webp"),
       ],
     }),
   },
@@ -764,46 +693,34 @@ const themes: Theme[] = [
     mainScreen: makeMainScreen({
       title: "",
       backgroundColor: "#000000",
-      backgroundImage: "url(/images/VSR2024/VSR3.png)",
+      backgroundImage: "url(/images/VSR2024/VSR3.webp)",
       infoFontColor: "rgba(240,240,240, 0.7)",
     }),
     successScreen: makeSuccessScreen({
       image: [
-        new BlippImage("images/VSR2024/arryn.png"),
-        new BlippImage("images/VSR2024/baratheon.png"),
-        new BlippImage("images/VSR2024/greyjoy.png"),
-        new BlippImage("images/VSR2024/lannister.png"),
-        new BlippImage("images/VSR2024/mormont.png"),
-        new BlippImage("images/VSR2024/stark.png"),
-        new BlippImage("images/VSR2024/targaryen.png")
+        new BlippImage("images/VSR2024/arryn.webp"),
+        new BlippImage("images/VSR2024/baratheon.webp"),
+        new BlippImage("images/VSR2024/greyjoy.webp"),
+        new BlippImage("images/VSR2024/lannister.webp"),
+        new BlippImage("images/VSR2024/mormont.webp"),
+        new BlippImage("images/VSR2024/stark.webp"),
+        new BlippImage("images/VSR2024/targaryen.webp")
       ],
 
       backgroundColor: "#011910",
       fontColor: BaljanColors.White,
-      sound: [
-        new BlippAudio("/sounds/VSR2024/Hodor.mp3"),
-        new BlippAudio("/sounds/VSR2024/Dracarys.mp3"),
-        new BlippAudio("/sounds/VSR2024/Fire-cannot-kill-a-dragon.mp3"),
-        new BlippAudio("/sounds/VSR2024/Lannister-sends-their-regards.mp3"),
-        new BlippAudio("/sounds/VSR2024/The-things-I-do-for-love.mp3"),
-        new BlippAudio("/sounds/VSR2024/Wheres-the-god.mp3"),
-        new BlippAudio("/sounds/VSR2024/Winter-is-Coming.mp3"),
-      ],
     }),
     errorScreen: makeErrorScreen({
-      sound: [
-        new BlippAudio("/sounds/VSR2024/A-lannister-always-pays-his-debts.mp3")
-      ]
     }),
 
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("images/VSR2024/baljanregn-01.png"),
-        new BlippImage("images/VSR2024/baljanregn-02.png"),
-        new BlippImage("images/VSR2024/baljanregn-03.png"),
-        new BlippImage("images/VSR2024/baljanregn-04.png"),
-        new BlippImage("images/VSR2024/baljanregn-05.png"),
-        new BlippImage("images/VSR2024/baljanregn-06.png"),
+        new BlippImage("images/VSR2024/baljanregn-01.webp"),
+        new BlippImage("images/VSR2024/baljanregn-02.webp"),
+        new BlippImage("images/VSR2024/baljanregn-03.webp"),
+        new BlippImage("images/VSR2024/baljanregn-04.webp"),
+        new BlippImage("images/VSR2024/baljanregn-05.webp"),
+        new BlippImage("images/VSR2024/baljanregn-06.webp"),
       ],
       size: 3,
       reverse: true,
@@ -821,17 +738,17 @@ const themes: Theme[] = [
 
     mainScreen: makeMainScreen({
       title: "",
-      backgroundImage: "url(/images/VSR2025/VSR1.png)",
+      backgroundImage: "url(/images/VSR2025/VSR1.webp)",
     }),
     successScreen: makeSuccessScreen({
       fontColor: BaljanColors.Black,
-      image: new BlippImage("images/VSR2025/Empty.png"), // Used to remove checkmark
-      backgroundImage: "url(/images/VSR2025/VSR2.png)",
+      image: new BlippImage("images/VSR2025/Empty.webp"), // Used to remove checkmark
+      backgroundImage: "url(/images/VSR2025/VSR2.webp)",
       sound: new BlippAudio("/sounds/VSR2025/Gryffindor.m4a"),
     }),
     errorScreen: makeErrorScreen({
-      image: new BlippImage("images/VSR2025/Empty.png"),
-      backgroundImage: "url(/images/VSR2025/VSR3.png)",
+      image: new BlippImage("images/VSR2025/Empty.webp"),
+      backgroundImage: "url(/images/VSR2025/VSR3.webp)",
       sound: new BlippAudio("/sounds/VSR2025/Slytherin.m4a"),
     }),
   },
@@ -872,7 +789,7 @@ const themes: Theme[] = [
     errorScreen: makeErrorScreen(),
 
     snowfall: makeSnowfall({
-      content: [new BlippImage("images/bakelser/pie.png")],
+      content: [new BlippImage("images/bakelser/pie.webp")],
       size: 4,
       count: 1,
     }),
@@ -886,7 +803,7 @@ const themes: Theme[] = [
     name: "Skifte2024",
     mainScreen: makeMainScreen({
       title: "Baljan on Camp",
-      backgroundImage: "url(/images/M55/both.png)",
+      backgroundImage: "url(/images/M55/both.webp)",
     }),
     successScreen: makeSuccessScreen(
       {
@@ -904,8 +821,8 @@ const themes: Theme[] = [
 
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("images/M55/1000001181-removebg-preview.png"),
-        new BlippImage("images/M55/1000001192-removebg-preview.png"),
+        new BlippImage("images/M55/1000001181-removebg-preview.webp"),
+        new BlippImage("images/M55/1000001192-removebg-preview.webp"),
       ],
       size: 4,
       count: 10,
@@ -950,7 +867,7 @@ const themes: Theme[] = [
 
     mainScreen: makeMainScreen({
       backgroundColor: "#ffc0cb",
-      backgroundImage: "url(/images/valentine/baljan2.png)",
+      backgroundImage: "url(/images/valentine/baljan2.webp)",
       backgroundBlendMode: "soft-light",
     }),
     successScreen: makeSuccessScreen({
@@ -979,14 +896,14 @@ const themes: Theme[] = [
   {
     name: "semla",
     successScreen: makeSuccessScreen({
-      image: new BlippImage("/images/bakelser/semla.png"),
+      image: new BlippImage("/images/bakelser/semla.webp"),
     }),
 
     mainScreen: makeMainScreen({
       infoFontColor: BaljanColors.White,
       footerFontColor: BaljanColors.White,
       backgroundColor: BaljanColors.DarkBlue,
-      backgroundImage: "url(/images/bakelser/semlor.jpg)",
+      backgroundImage: "url(/images/bakelser/semlor.webp)",
       backgroundBlendMode: "soft-light",
     }),
     errorScreen: makeErrorScreen(),
@@ -998,7 +915,7 @@ const themes: Theme[] = [
   {
     name: "kanelbulle",
     successScreen: makeSuccessScreen({
-      image: new BlippImage("/images/bakelser/kanelbulle.png"),
+      image: new BlippImage("/images/bakelser/kanelbulle.webp"),
       sound: [new BlippAudio("/sounds/Kanelbulle/swedishfika.mp3")],
     }),
     mainScreen: makeMainScreen({
@@ -1008,7 +925,7 @@ const themes: Theme[] = [
     errorScreen: makeErrorScreen(),
 
     snowfall: makeSnowfall({
-      content: [new BlippImage("/images/bakelser/kanelbulle.png")],
+      content: [new BlippImage("/images/bakelser/kanelbulle.webp")],
       size: 2,
       randomRotation: true,
     }),
@@ -1027,7 +944,7 @@ const themes: Theme[] = [
       {
         backgroundImage: `linear-gradient(0deg, rgba(228,124,142,255) 0%, ${BaljanColors.BrightBlue} 150%)`,
 
-        image: [new BlippImage("/images/chokladboll/delicatoboll.png")],
+        image: [new BlippImage("/images/chokladboll/delicatoboll.webp")],
         sound: [
           new BlippAudio("/sounds/chokladbollens dag/first.mp3"),
           new BlippAudio("/sounds/success.wav"),
@@ -1040,14 +957,14 @@ const themes: Theme[] = [
     errorScreen: makeErrorScreen(),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/chokladboll/emilMumsar.png"),
-        new BlippImage("/images/chokladboll/gott.png"),
-        new BlippImage("/images/chokladboll/pärlboll.png"),
-        new BlippImage("/images/chokladboll/juanitaChokladbollStor.png"),
-        new BlippImage("/images/chokladboll/gigantiskOliver.png"),
-        new BlippImage("/images/chokladboll/styrelseChokladboll.png"),
-        new BlippImage("/images/chokladboll/styrelseChokladboll2.png"),
-        new BlippImage("/images/chokladboll/delicatoboll.png"),
+        new BlippImage("/images/chokladboll/emilMumsar.webp"),
+        new BlippImage("/images/chokladboll/gott.webp"),
+        new BlippImage("/images/chokladboll/pärlboll.webp"),
+        new BlippImage("/images/chokladboll/juanitaChokladbollStor.webp"),
+        new BlippImage("/images/chokladboll/gigantiskOliver.webp"),
+        new BlippImage("/images/chokladboll/styrelseChokladboll.webp"),
+        new BlippImage("/images/chokladboll/styrelseChokladboll2.webp"),
+        new BlippImage("/images/chokladboll/delicatoboll.webp"),
       ],
       size: 1.0,
     }),
@@ -1079,24 +996,23 @@ const themes: Theme[] = [
         new BlippAudio("/sounds/funny-sounds/clownsqueky.wav"),
         new BlippAudio("/sounds/funny-sounds/kid.wav"),
         new BlippAudio("/sounds/funny-sounds/wopi.mp3"),
-        new BlippAudio("/sounds/baljan35/woohoo.mp3"),
         new BlippAudio("/sounds/recruiting/egghhh.m4a"),
         new BlippAudio("/sounds/recruiting/kenny.m4a"),
       ],
 
       image: [
-        new BlippImage("/images/styret-vt26/jens.png"),
-        new BlippImage("/images/styret-vt26/thomas.png"),
-        new BlippImage("/images/styret-vt26/leo.png"),
-        new BlippImage("/images/styret-vt26/ebba.png"),
-        new BlippImage("/images/styret-vt26/maja.png"),
-        new BlippImage("/images/styret-vt26/kenny.png"),
-        new BlippImage("/images/styret-vt26/erica.png"),
-        new BlippImage("/images/styret-vt26/tuva.png"),
-        new BlippImage("/images/styret-vt26/cajsa.png"),
-        new BlippImage("/images/styret-vt26/elin.png"),
-        new BlippImage("/images/styret-vt26/elsa.png"),
-        new BlippImage("/images/styret-vt26/angela.png"),
+        new BlippImage("/images/styret-vt26/jens.webp"),
+        new BlippImage("/images/styret-vt26/thomas.webp"),
+        new BlippImage("/images/styret-vt26/leo.webp"),
+        new BlippImage("/images/styret-vt26/ebba.webp"),
+        new BlippImage("/images/styret-vt26/maja.webp"),
+        new BlippImage("/images/styret-vt26/kenny.webp"),
+        new BlippImage("/images/styret-vt26/erika.webp"),
+        new BlippImage("/images/styret-vt26/tuva.webp"),
+        new BlippImage("/images/styret-vt26/cajsa.webp"),
+        new BlippImage("/images/styret-vt26/elin.webp"),
+        new BlippImage("/images/styret-vt26/elsa.webp"),
+        new BlippImage("/images/styret-vt26/angela.webp"),
       ],
     }),
 
@@ -1117,7 +1033,6 @@ const themes: Theme[] = [
 
     mainScreen: makeMainScreen(),
     successScreen: makeSuccessScreen({
-      image: new BlippImage("/images/kaffekrok.png"),
     }),
     errorScreen: makeErrorScreen(),
   },
@@ -1136,13 +1051,13 @@ const themes: Theme[] = [
     successScreen: makeSuccessScreen(
       {
         image: [
-          new BlippImage("/images/easter/jesus.png"),
-          new BlippImage("/images/easter/jesustwo.png"),
-          new BlippImage("/images/easter/nico-tema.png"),
-          new BlippImage("/images/easter/Fridis-2.png"),
-          new BlippImage("/images/easter/bunny.png"),
-          new BlippImage("/images/easter/oliverJesus.png"),
-          new BlippImage("/images/easter/chicken.png"),
+          new BlippImage("/images/easter/jesus.webp"),
+          new BlippImage("/images/easter/jesustwo.webp"),
+          new BlippImage("/images/easter/nico-tema.webp"),
+          new BlippImage("/images/easter/Fridis-2.webp"),
+          new BlippImage("/images/easter/bunny.webp"),
+          new BlippImage("/images/easter/oliverJesus.webp"),
+          new BlippImage("/images/easter/chicken.webp"),
         ],
         sound: [
           new BlippAudio("/sounds/easter/lukas.m4a"),
@@ -1154,7 +1069,7 @@ const themes: Theme[] = [
           new BlippAudio("/sounds/easter/noLimit.mp3"),
         ],
         backgroundImage:
-          "url(/images/easter/sunshine.png), linear-gradient(-45deg, rgba(249,206,238,1) 0%, rgba(224,205,255,1) 25%, rgba(193,240,251,1) 50%, rgba(220,249,168,1) 75%, rgba(255,235,175,1) 100%)",
+          "url(/images/easter/sunshine.webp), linear-gradient(-45deg, rgba(249,206,238,1) 0%, rgba(224,205,255,1) 25%, rgba(193,240,251,1) 50%, rgba(220,249,168,1) 75%, rgba(255,235,175,1) 100%)",
         fontColor: BaljanColors.Magenta,
       },
       "alternating"
@@ -1168,7 +1083,7 @@ const themes: Theme[] = [
         "🐤",
         "🐣",
         "🍗",
-        new BlippImage("/images/easter/must.png"),
+        new BlippImage("/images/easter/must.webp"),
       ],
       size: 1,
     }),
@@ -1198,51 +1113,41 @@ const themes: Theme[] = [
       title: "",
       titleFontColor: BaljanColors.White,
       backgroundImage:
-        "url(/images/VSR2023/heroes/Logga.png), linear-gradient(0deg,rgba(29,61,144,255) 0%, rgba(160,198,221,255) 150%)",
+        "url(/images/VSR2023/heroes/Logga.webp), linear-gradient(0deg,rgba(29,61,144,255) 0%, rgba(160,198,221,255) 150%)",
     }),
 
     successScreen: makeSuccessScreen(
       {
         backgroundImage: `linear-gradient(0deg, ${OtherColors.DarkGreen} 0%, ${BaljanColors.BrightBlue} 150%)`,
         image: [
-          new BlippImage("/images/VSR2023/heroes/hero1.png"),
-          new BlippImage("/images/VSR2023/heroes/hero2.png"),
-          new BlippImage("/images/VSR2023/heroes/hero3.png"),
-          new BlippImage("/images/VSR2023/heroes/hero4.png"),
-          new BlippImage("/images/VSR2023/heroes/hero5.png"),
-          new BlippImage("/images/VSR2023/heroes/hero6.png"),
-          new BlippImage("/images/VSR2023/heroes/hero7.png"),
-          new BlippImage("/images/VSR2023/heroes/hero8.png"),
-          new BlippImage("/images/VSR2023/heroes/hero9.png"),
-          new BlippImage("/images/VSR2023/heroes/hero10.png"),
-          new BlippImage("/images/VSR2023/heroes/hero11.png"),
-          new BlippImage("/images/VSR2023/heroes/hero12.png"),
-        ],
-        sound: [
-          new BlippAudio("/sounds/VSR2023/pow.mp3"),
-          new BlippAudio("/sounds/VSR2023/trans.mp3"),
-          new BlippAudio("/sounds/VSR2023/slap.mp3"),
-          new BlippAudio("/sounds/VSR2023/bonk.mp3"),
+          new BlippImage("/images/VSR2023/heroes/hero1.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero2.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero3.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero4.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero5.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero6.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero7.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero8.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero9.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero10.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero11.webp"),
+          new BlippImage("/images/VSR2023/heroes/hero12.webp"),
         ],
       },
       "alternating"
     ),
     errorScreen: makeErrorScreen({
-      sound: [
-        new BlippAudio("/sounds/VSR2023/evil1.mp3"),
-        new BlippAudio("/sounds/VSR2023/evil2.mp3"),
-      ],
     }),
     snowfall: makeSnowfall({
       content: [
-        new BlippImage("/images/VSR2023/pow/boom.png"),
-        new BlippImage("/images/VSR2023/pow/boom1.png"),
-        new BlippImage("/images/VSR2023/pow/kapow.png"),
-        new BlippImage("/images/VSR2023/pow/poof.png"),
-        new BlippImage("/images/VSR2023/pow/pow1.png"),
-        new BlippImage("/images/VSR2023/pow/pow2.png"),
-        new BlippImage("/images/VSR2023/pow/wow.png"),
-        new BlippImage("/images/VSR2023/pow/zap.png"),
+        new BlippImage("/images/VSR2023/pow/boom.webp"),
+        new BlippImage("/images/VSR2023/pow/boom1.webp"),
+        new BlippImage("/images/VSR2023/pow/kapow.webp"),
+        new BlippImage("/images/VSR2023/pow/poof.webp"),
+        new BlippImage("/images/VSR2023/pow/pow1.webp"),
+        new BlippImage("/images/VSR2023/pow/pow2.webp"),
+        new BlippImage("/images/VSR2023/pow/wow.webp"),
+        new BlippImage("/images/VSR2023/pow/zap.webp"),
       ],
       size: 2,
       randomHue: true,
@@ -1288,7 +1193,7 @@ const themes: Theme[] = [
     errorScreen: makeErrorScreen(),
 
     snowfall: makeSnowfall({
-      content: [new BlippImage("/images/UK/26sol.png")],
+      content: [new BlippImage("/images/UK/26sol.webp")],
       size: 2.5,
     }),
   },
@@ -1302,7 +1207,7 @@ const themes: Theme[] = [
       title: "Blippa Lättöl 1kr!",
     }),
     successScreen: makeSuccessScreen({
-      image: new BlippImage("/images/lattol.png"),
+      image: new BlippImage("/images/lattol.webp"),
       sound: [new BlippAudio("/sounds/lattol/oppna.m4a")],
       // sound: new BlippAudio("/sounds/funnyturtle.m"),
     }),
@@ -1319,17 +1224,17 @@ const themes: Theme[] = [
       title: "",
       titleFontColor: BaljanColors.DarkBlue,
       backgroundImage:
-        "url(/images/kafferepet/main25.png), linear-gradient(-45deg, rgba(67, 160, 71), rgb(255, 234, 0), rgba(255, 182, 193), rgba(134,207,240)",
+        "url(/images/kafferepet/main25.webp), linear-gradient(-45deg, rgba(67, 160, 71), rgb(255, 234, 0), rgba(255, 182, 193), rgba(134,207,240)",
     }),
     successScreen: makeSuccessScreen({
       backgroundImage: `linear-gradient(0deg, rgba(224,76,52,255) 0%, rgba(232,124,180,255) 40%)`,
-      image: [new BlippImage("/images/kafferepet/Logga.png")],
+      image: [new BlippImage("/images/kafferepet/Logga.webp")],
       sound: [new BlippAudio("/sounds/kafferepet/main.m4a")],
     }),
     errorScreen: makeErrorScreen({}),
     snowfall: makeSnowfall({
       size: 1.5,
-      content: [new BlippImage("/images/kafferepet/silverdisco.png")],
+      content: [new BlippImage("/images/kafferepet/silverdisco.webp")],
     }),
   },
 
@@ -1364,7 +1269,7 @@ const themes: Theme[] = [
 
     mainScreen: makeMainScreen({
       title: " ",
-      backgroundImage: "url(/images/player.png",
+      backgroundImage: "url(/images/player.webp",
       backgroundColor: "#00000",
     }),
     errorScreen: makeErrorScreen(),
